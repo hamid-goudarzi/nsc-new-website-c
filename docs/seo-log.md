@@ -266,3 +266,11 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 - Re-check Search Console (7 pages requested for indexing Nov 24; old domain's queries moving over).
 
 - Nov 27 2026: quick SEO check of the home page scored 95/100; added twitter:title, twitter:description and twitter:image (same values as Open Graph) to every page head (Sub.astro, index.astro). Logo left as JPG (3 KB; also used as icon and in Organization data).
+
+## Nov 27, 2026 — "Under the street" as a full-screen scroll scene (branch underworld, not live)
+- Hamid's reference: igloo.inc. The home page's 3D model section is rebuilt as a pinned, full-screen 3D scene: scrolling flies the camera through six chapters (Street, Cut, Storm, Sanitary, Water, Restored). Pale closed street at the start and end, dark glass underground with glowing mains, moving beads along each main, drifting dust, corner captions whose headings resolve letter by letter, a chapter rail (click to jump) and a Skip link. NSC's own look and pipe colours; nothing copied from the reference site.
+- Text and numbers only from the Kingston Road project record (lede, scope, facts). Captions are real page text.
+- Files: scripts/under3d.src.mjs (rebuild with npm run build:3d), src/components/Under3D.astro, home.css (.uw rules replace .u3), home.js loader. Bundle 551 KB, still loaded only when the section is near.
+- Fallback (reduced motion, no WebGL, no JavaScript): a Kingston photo and the six captions as a grid; no pinning.
+- Checks: build check; no console errors; axe 0 violations on the home page at 1440 and 390 in live and reduced-motion modes; no sideways scroll; pin releases cleanly. Lighthouse mobile on this computer: 68-76 for the branch and 77 for the live site in the same run (the 3D file is not loaded in the first view).
+- Not done: bloom post-processing and true refractive glass from the plan were replaced by lighter glow shells and translucent materials, to keep phones smooth.
