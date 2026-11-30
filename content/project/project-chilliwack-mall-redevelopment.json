@@ -44,9 +44,11 @@
     }
   ],
   "lede": "Civil works for the redevelopment of Chilliwack Mall.",
-  "body": "Delivered for SmartCentres with Wright Construction as construction manager, and completed in 2021. The Building C site plan for the job shows new storm and sanitary service connections.",
+  "body": "Delivered for SmartCentres with Wright Construction as construction manager, and completed in 2021.\n\nThe contract covered two new buildings at the mall, Building C and Building E: the civil and site servicing work for each building, plus the mechanical trenches. The Building C site plan for the job shows new storm and sanitary service connections.",
   "scope": [
-    "Civil works"
+    "Civil and site servicing for Building C and Building E",
+    "Mechanical trenches",
+    "Storm and sanitary service connections"
   ],
   "facts": [],
   "timeline": [],

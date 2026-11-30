@@ -13,7 +13,7 @@
   "group": "development",
   "status": "Completed",
   "live": false,
-  "year": "",
+  "year": "2025",
   "order": 90,
   "heroImage": {
     "_type": "image",
@@ -32,15 +32,25 @@
       "_key": "c2cc38419241"
     },
     {
+      "label": "Completed",
+      "value": "2025",
+      "_key": "5fad484482aa"
+    },
+    {
       "label": "Status",
       "value": "Completed",
       "_key": "de1fa33a0d22"
     }
   ],
   "lede": "Residential development in Coquitlam, with Neil Smith Construction as prime contractor.",
-  "body": "We held the prime contract for the civil and site work on this residential development for Allaire Circadian LLP.\n\nWork on the townhouse site included storm pipe and gravel pads in open excavation, pipe laid in a long trench, a water main with valve, and new curb and walkway subgrade beside the new building.",
+  "body": "We held the prime contract for the civil and site work on this residential development for Allaire Circadian LLP.\n\nWork on the townhouse site included storm pipe and gravel pads in open excavation, pipe laid in a long trench, a water main with valve, and new curb and walkway subgrade beside the new building.\n\nOff the site, we built the City of Coquitlam frontage works on Clayton Street and the lane north of Shaw Avenue: a water main extension with a new fire hydrant, catch basins and perforated drains, streetlight bases, conduits and poles, concrete curb and gutter, sidewalks and driveway letdowns, and road base and asphalt paving. The work ran from 2023 and was completed in 2025, under City of Coquitlam permits and traffic management plans.",
   "scope": [
-    "Civil and site works for residential development"
+    "Civil and site works for residential development",
+    "Water main extension and fire hydrant",
+    "Catch basins and perforated drains",
+    "Streetlights",
+    "Curb, gutter, sidewalks and driveway letdowns",
+    "Road base and asphalt paving"
   ],
   "facts": [],
   "timeline": [],
