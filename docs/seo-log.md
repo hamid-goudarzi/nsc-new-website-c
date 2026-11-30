@@ -296,3 +296,9 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 - Added facts from NSC's own job records (OneDrive PROJECTS folders; no amounts, claims or names of individuals): Chilliwack Mall: Buildings C and E, mechanical trenches. Florin: Coquitlam frontage works on Clayton Street and the lane north of Shaw Avenue (water main extension and hydrant, catch basins, perforated drains, streetlights, curb and gutter, sidewalks, letdowns, paving), 2023-2025. UBC: 2360 East Mall, connections to the existing building, sanitary service tie-in cleanout, 2024. Completion years Florin 2025 and UBC 2024 to be confirmed by Hamid before publishing.
 - Fill Soil left as is until Hamid confirms the offer is current.
 
+## Nov 30, 2026 — three guide pages and competitor check (by hand, Hamid's request)
+- Competitor check (Jacob Bros, Matcon, Norland, JJM, Windley, Jakes, Quattro, Kingston): NSC's site is ahead on every on-site measure (home text 1,731 words vs 150-900; full GeneralContractor data vs basic or none; llms.txt; 56 sitemap pages vs 3-24). Competitors win on third-party presence: BC Hydro list, CCIB, BBB, D&B, YP, Indeed, long company histories, Google reviews.
+- New guide pages (navKey guides, linked from the matching service pages; FAQPage + BreadcrumbList data; in sitemap and llms.txt): sewer-separation-guide (Kingston Road example), stormwater-detention-guide (Guildford Park and Brighouse), modular-classroom-site-guide (Ladner, Brighouse modular, Richmond portables). Facts only from the project records.
+- Checks: build check (60 pages); guides and Sewer Contractor at 1440/390: no sideways scroll, no broken images, axe 0 violations.
+- Off-site to do (Hamid): Google reviews and photos; free profiles on CCIB, D&B, BBB (listing only), YP.ca, Bing Places, Apple Business Connect; ask clients and GCs to name and link NSC on project pages; LinkedIn posts per finished project; ZoomInfo and job ads.
+

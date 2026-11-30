@@ -1,0 +1,138 @@
+{
+  "_id": "page-stormwater-detention-guide",
+  "_type": "page",
+  "title": "Stormwater Detention Tank Guide",
+  "slug": {
+    "_type": "slug",
+    "current": "stormwater-detention-guide"
+  },
+  "navKey": "guides",
+  "order": 61,
+  "showInFooter": false,
+  "seoTitle": "How a Stormwater Detention Tank Is Installed | NSC",
+  "description": "What a stormwater detention tank does and how it is built on a school site: excavation, liner, modular chambers and flow control manholes.",
+  "hero": {
+    "kicker": "Guide",
+    "title": "Stormwater detention tanks, explained.",
+    "highlight": "Hold the rain, release it slowly.",
+    "subtitle": "What a detention tank does and how Neil Smith Construction installs one, with Guildford Park Secondary in Surrey as the example.",
+    "image": {
+      "_type": "image",
+      "local": "tank",
+      "alt": "Stormwater detention tank under construction at Guildford Park Secondary, with excavators behind"
+    }
+  },
+  "blocks": [
+    {
+      "_type": "richText",
+      "kicker": "What it does",
+      "title": "Storage under the ground.",
+      "body": "When a school adds a building or more paving, more rain runs off the site. A stormwater detention tank stores that water underground during a storm.\n\nA flow control manhole then releases the stored water into the city storm system at the rate the municipality allows, so the new development does not overload the pipes downstream.\n\nMany school additions and site upgrades now need onsite detention as part of the civil work.",
+      "_key": "9b8d11337031"
+    },
+    {
+      "_type": "numberedList",
+      "kicker": "How it is built",
+      "title": "Installing a detention tank, step by step.",
+      "columns": "2",
+      "tight": true,
+      "items": [
+        {
+          "_key": "a7b201bd40b3",
+          "title": "Bulk excavation",
+          "text": "The tank pit is excavated to the depth and footprint on the drawings."
+        },
+        {
+          "_key": "7b1cc21f749d",
+          "title": "Liner",
+          "text": "A liner is placed in the prepared pit before the tank goes in."
+        },
+        {
+          "_key": "f7923bb2aa3c",
+          "title": "Modular chambers",
+          "text": "The tank is assembled in the pit from modular chambers, built up to the design size."
+        },
+        {
+          "_key": "614c153f17a2",
+          "title": "Flow control manholes",
+          "text": "Flow control manholes are set to meter water out of the tank at the allowed rate."
+        },
+        {
+          "_key": "601207bcd204",
+          "title": "Storm connections",
+          "text": "Storm sewers and leads are connected from the building and site into the tank, and from the tank to the city system."
+        },
+        {
+          "_key": "bd60a95ef879",
+          "title": "Backfill and surface",
+          "text": "The tank is backfilled and the surface above is finished with the rest of the site work."
+        }
+      ],
+      "_key": "fccbd52d60f2"
+    },
+    {
+      "_type": "richText",
+      "kicker": "Worked example",
+      "title": "Guildford Park Secondary, Surrey.",
+      "body": "For School District #36 (Surrey), with Unitech Construction Management as construction manager, Neil Smith Construction mobilized in September 2025 for the full civil scope of a major school addition beside the sports field.\n\nThe centrepiece is an underground detention tank: we excavated the pit, placed the liner, built the tank from modular chambers and installed the flow control manholes that meter water back into the city system. The work continues around the occupied school with water, sewer and electrical upgrades, curb, sidewalks and paving.\n\nAt Brighouse Elementary in Richmond we installed a detention tank and flow control manholes as part of a storm and sanitary upgrade completed in 2023. See the [Guildford Park project](projects/guildford-park-secondary.html) and our [stormwater detention](stormwater-detention.html) page.",
+      "_key": "27734315a081"
+    },
+    {
+      "_type": "projectsGrid",
+      "kicker": "Projects",
+      "title": "Detention tanks by NSC.",
+      "projects": [
+        {
+          "_type": "reference",
+          "_ref": "project-guildford-park-secondary",
+          "_key": "eab6c5438021"
+        },
+        {
+          "_type": "reference",
+          "_ref": "project-brighouse-elementary",
+          "_key": "8f680ad3d741"
+        }
+      ],
+      "_key": "d9a9cb9c6655"
+    },
+    {
+      "_type": "faq",
+      "kicker": "Questions",
+      "title": "Detention tank questions.",
+      "items": [
+        {
+          "_key": "c2c1f5e5dc92",
+          "q": "Why does a school site need a detention tank?",
+          "a": "New buildings and paving increase runoff. A tank stores the extra stormwater and a flow control manhole releases it at the rate the municipality allows."
+        },
+        {
+          "_key": "8829897f6f2c",
+          "q": "What is a flow control manhole?",
+          "a": "A manhole on the tank outlet that limits how fast stored water leaves the site and enters the city storm system."
+        },
+        {
+          "_key": "9bef23627c91",
+          "q": "Can the work happen while the school is open?",
+          "a": "Yes. At Guildford Park Secondary our crews work around the occupied school."
+        },
+        {
+          "_key": "903f55068bb4",
+          "q": "Which tanks has Neil Smith Construction built?",
+          "a": "Guildford Park Secondary in Surrey (School District #36) and Brighouse Elementary in Richmond (School District #38), both with flow control manholes."
+        },
+        {
+          "_key": "77164e756094",
+          "q": "How do we get a price?",
+          "a": "Send the drawings or tender package to info@nscltd.ca or call 604-644-5884."
+        }
+      ],
+      "_key": "4a687417d3b9"
+    },
+    {
+      "_type": "cta",
+      "title": "Need a detention tank built?",
+      "text": "Send the drawings or tender package. Our estimating team will respond within one business day.",
+      "_key": "bcb90b1a7162"
+    }
+  ]
+}

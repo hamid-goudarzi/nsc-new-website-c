@@ -1,0 +1,143 @@
+{
+  "_id": "page-modular-classroom-site-guide",
+  "_type": "page",
+  "title": "Modular Classroom Site Work Guide",
+  "slug": {
+    "_type": "slug",
+    "current": "modular-classroom-site-guide"
+  },
+  "navKey": "guides",
+  "order": 62,
+  "showInFooter": false,
+  "seoTitle": "Site Work for Modular Classrooms: What It Takes | NSC",
+  "description": "The civil work behind a modular classroom: demolition, pad and footings, retaining walls, utilities, concrete and paving. Examples from Delta and Richmond.",
+  "hero": {
+    "kicker": "Guide",
+    "title": "Site work for modular classrooms.",
+    "highlight": "What happens before the building arrives.",
+    "subtitle": "The civil work a school site needs for a modular classroom or portable, from Neil Smith Construction's jobs for Delta and Richmond school districts.",
+    "image": {
+      "_type": "image",
+      "local": "ladner-watermain-trench",
+      "alt": "NSC excavator beside an open trench with new water service pipe at Ladner Elementary"
+    }
+  },
+  "blocks": [
+    {
+      "_type": "richText",
+      "kicker": "The short version",
+      "title": "The building is built off site. The ground is not.",
+      "body": "A modular classroom arrives mostly finished, but the school site has to be ready for it: cleared, levelled, drained and connected to services. That civil work decides when the building can be set and occupied.\n\nThe steps below are the ones Neil Smith Construction has delivered on modular and portable jobs for School District 37 (Delta) and School District 38 (Richmond).",
+      "_key": "a8decf090c7a"
+    },
+    {
+      "_type": "numberedList",
+      "kicker": "How it is built",
+      "title": "Modular classroom site work, step by step.",
+      "columns": "2",
+      "tight": true,
+      "items": [
+        {
+          "_key": "ff5f78a43c59",
+          "title": "Demolition and removal",
+          "text": "Existing site infrastructure in the way of the new building is removed."
+        },
+        {
+          "_key": "babb1ffae59e",
+          "title": "Pad and footings",
+          "text": "The modular pad is built up with geotextile and granular base, and strip footing trenches are excavated where the design calls for them."
+        },
+        {
+          "_key": "43bb1db48e8d",
+          "title": "Retaining walls and drainage",
+          "text": "Where grades change, retaining walls go in, such as a lock-block wall with perforated drain pipe behind it."
+        },
+        {
+          "_key": "34c2e09080f8",
+          "title": "Storm and sanitary",
+          "text": "Storm and sanitary services are upgraded or extended to suit the new building."
+        },
+        {
+          "_key": "d8141caa3ade",
+          "title": "Fire and domestic water",
+          "text": "Water services are brought to the building, including fire service where required."
+        },
+        {
+          "_key": "2d4274800977",
+          "title": "Concrete",
+          "text": "Reinforced concrete sidewalks, slabs, curb and gutter around the new classrooms."
+        },
+        {
+          "_key": "f69285b400d9",
+          "title": "Paving",
+          "text": "Asphalt overlay and new paving at the parking area and school yard to finish the site."
+        }
+      ],
+      "_key": "cc7d9a755bcd"
+    },
+    {
+      "_type": "richText",
+      "kicker": "Worked examples",
+      "title": "Ladner, Brighouse and Richmond portables.",
+      "body": "- **Ladner Elementary, Delta (SD37):** April to December 2025, with Unitech Construction Management. Demolition, the modular pad and strip footing trench, storm, sanitary and water upgrades, reinforced concrete sidewalks and slabs, and new paving across the parking area and school yard. [See the project](projects/ladner-elementary-modular.html).\n- **Brighouse Elementary modular addition, Richmond (SD38):** completed in 2024. Earthworks and civil works, a lock-block retaining wall with perforated drain pipe around the site, and new curb and gutter along the parking area. [See the project](projects/brighouse-modular-addition.html).\n- **Richmond school portables (SD38):** site preparation and servicing for portable classrooms, completed in 2023. [See the project](projects/richmond-school-portables.html).\n\nMore on our [modular classroom site servicing](modular-classroom-site-servicing.html) and [school site works](school-site-works.html) pages.",
+      "_key": "84c2de087b63"
+    },
+    {
+      "_type": "projectsGrid",
+      "kicker": "Projects",
+      "title": "Modular classroom sites by NSC.",
+      "projects": [
+        {
+          "_type": "reference",
+          "_ref": "project-ladner-elementary-modular",
+          "_key": "db937b0632ff"
+        },
+        {
+          "_type": "reference",
+          "_ref": "project-brighouse-modular-addition",
+          "_key": "5f0b33b08b50"
+        },
+        {
+          "_type": "reference",
+          "_ref": "project-richmond-school-portables",
+          "_key": "0ec4cbf8776e"
+        }
+      ],
+      "_key": "e8e73a2b3877"
+    },
+    {
+      "_type": "faq",
+      "kicker": "Questions",
+      "title": "Modular classroom site questions.",
+      "items": [
+        {
+          "_key": "28f8b0fc1c51",
+          "q": "What civil work does a modular classroom need?",
+          "a": "Removal of what is in the way, a prepared pad and footings, drainage and sometimes retaining walls, storm, sanitary and water services, then concrete and paving around the building."
+        },
+        {
+          "_key": "3b14b59ddeaa",
+          "q": "How long does the site work take?",
+          "a": "It depends on the scope. At Ladner Elementary the full civil scope, including demolition, utilities, concrete and paving, ran from April to December 2025."
+        },
+        {
+          "_key": "c39a33467805",
+          "q": "Do you work for school districts directly or through a construction manager?",
+          "a": "Both. Our Ladner, Brighouse and Richmond portable jobs were delivered with Unitech Construction Management as construction manager."
+        },
+        {
+          "_key": "7493e6fd6c3e",
+          "q": "How do we get a price?",
+          "a": "Send the drawings or tender package to info@nscltd.ca or call 604-644-5884."
+        }
+      ],
+      "_key": "9ecdcced3b39"
+    },
+    {
+      "_type": "cta",
+      "title": "Adding modular classrooms?",
+      "text": "Send the drawings or tender package. Our estimating team will respond within one business day.",
+      "_key": "0106ae378dc4"
+    }
+  ]
+}

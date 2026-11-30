@@ -1,0 +1,148 @@
+{
+  "_id": "page-sewer-separation-guide",
+  "_type": "page",
+  "title": "Sewer Separation Guide",
+  "slug": {
+    "_type": "slug",
+    "current": "sewer-separation-guide"
+  },
+  "navKey": "guides",
+  "order": 60,
+  "showInFooter": false,
+  "seoTitle": "What Is Sewer Separation? How It Is Built | NSC",
+  "description": "How a combined sewer is replaced with new sanitary and storm mains, step by step, with the Kingston Road job in Vancouver as a worked example.",
+  "hero": {
+    "kicker": "Guide",
+    "title": "Sewer separation, explained.",
+    "highlight": "From one pipe to two.",
+    "subtitle": "What sewer separation is, why it is done, and how Neil Smith Construction builds it on a lived-in street.",
+    "image": {
+      "_type": "image",
+      "local": "kingston-aerial",
+      "alt": "Drone view of Kingston Road after sewer separation and paving, University Endowment Lands, October 2026"
+    }
+  },
+  "blocks": [
+    {
+      "_type": "richText",
+      "kicker": "What it is",
+      "title": "One pipe becomes two.",
+      "body": "Many older streets were built with a combined sewer: a single pipe that carries both sanitary flow from homes and stormwater from roads, roofs and yards.\n\nSewer separation replaces that single pipe with two systems. A sanitary main takes household wastewater to treatment, and a separate storm main carries rainwater away. Each system gets its own manholes and its own connection to every property.\n\nBecause stormwater and sewage no longer share one pipe, heavy rain stays out of the sanitary system.",
+      "_key": "fc1cfa0dcac5"
+    },
+    {
+      "_type": "numberedList",
+      "kicker": "How it is built",
+      "title": "Sewer separation, step by step.",
+      "columns": "2",
+      "tight": true,
+      "items": [
+        {
+          "_key": "16b6ee9a6e2c",
+          "title": "Layout, locates and sampling",
+          "text": "The street is laid out and sawcut, existing utilities are located, and soil is sampled before digging starts."
+        },
+        {
+          "_key": "af734068bb57",
+          "title": "New sanitary and storm mains",
+          "text": "The two new mains are laid side by side in open trench, each sized by the engineer's design. On Kingston Road the sanitary main was 250 to 375 mm and the storm main 250 to 450 mm."
+        },
+        {
+          "_key": "bcced9b9bc79",
+          "title": "Manholes and catch basins",
+          "text": "Precast manholes go in for each system, often in pairs, with new catch basins and storm leads to drain the road."
+        },
+        {
+          "_key": "de2056f10b33",
+          "title": "New services to every property",
+          "text": "New sanitary and storm service connections are installed to each lot ahead of time, so homes stay connected on the old system while the new one is built."
+        },
+        {
+          "_key": "9653e8978f73",
+          "title": "Testing",
+          "text": "The new mains are inspected by CCTV camera and pressure tested before anything is switched over."
+        },
+        {
+          "_key": "7b0678336b57",
+          "title": "Service transfers and abandonment",
+          "text": "Once the new mains pass, each property is moved onto the new services and the old manholes are abandoned."
+        },
+        {
+          "_key": "2e5c9c5e6177",
+          "title": "Water work, where it is in scope",
+          "text": "Many jobs also renew water services, add a fire hydrant or tie in to the watermain while the road is open."
+        },
+        {
+          "_key": "798d66e81907",
+          "title": "Restoration",
+          "text": "The street is put back: concrete curb, driveways and sidewalk, then paving and landscape restoration."
+        }
+      ],
+      "_key": "f043d2a723c6"
+    },
+    {
+      "_type": "richText",
+      "kicker": "Worked example",
+      "title": "Kingston Road, Vancouver (UEL).",
+      "body": "For the University Endowment Lands, Neil Smith Construction held the prime contract to separate the combined sewer on Western Crescent and Kingston Road. Work started in May 2026 and finished the same year.\n\n- 12 new precast manholes, six sanitary and six storm, set in pairs\n- 7 new catch basins\n- 15 properties reconnected to the new sanitary and storm services\n- Water service renewals, a fire hydrant and two watermain tie-ins\n\nEvery property stayed connected through the job. See the full [Kingston Road project](projects/kingston-road-sewer-separation.html), or our [sewer contractor](sewer-contractor.html) and [underground utilities](underground-utilities.html) pages.",
+      "_key": "f55618eae093"
+    },
+    {
+      "_type": "projectsGrid",
+      "kicker": "Projects",
+      "title": "Sewer work by NSC.",
+      "projects": [
+        {
+          "_type": "reference",
+          "_ref": "project-kingston-road-sewer-separation",
+          "_key": "6e6647628405"
+        },
+        {
+          "_type": "reference",
+          "_ref": "project-brighouse-elementary",
+          "_key": "8f2a5828bdc3"
+        }
+      ],
+      "_key": "2ee750473a3f"
+    },
+    {
+      "_type": "faq",
+      "kicker": "Questions",
+      "title": "Sewer separation questions.",
+      "items": [
+        {
+          "_key": "ed52323ef2f4",
+          "q": "What is a combined sewer?",
+          "a": "A single pipe that carries both sanitary flow from buildings and stormwater from the street. Sewer separation replaces it with a sanitary main and a storm main."
+        },
+        {
+          "_key": "a94a610be85c",
+          "q": "Do homes lose their sewer connection during the work?",
+          "a": "Not on our jobs. On Kingston Road new services were installed first and each property was transferred only after the new mains were tested, so every home stayed connected."
+        },
+        {
+          "_key": "d5ef60efa30f",
+          "q": "How long does a street take?",
+          "a": "It depends on length, depth and utilities. Kingston Road and Western Crescent started in May 2026 and were completed with restoration in the fall of the same year."
+        },
+        {
+          "_key": "99a502a4d228",
+          "q": "Who restores the road afterwards?",
+          "a": "The contractor restores the street as part of the job: curb, driveways, sidewalk and landscaping. On Kingston Road paving was placed by our asphalt subcontractor."
+        },
+        {
+          "_key": "e29225393806",
+          "q": "Does Neil Smith Construction bid sewer separation work?",
+          "a": "Yes. Send the tender package to our estimating team at info@nscltd.ca or call 604-644-5884."
+        }
+      ],
+      "_key": "b90b3d4fb8eb"
+    },
+    {
+      "_type": "cta",
+      "title": "Planning a sewer separation?",
+      "text": "Send the drawings or tender package. Our estimating team will respond within one business day.",
+      "_key": "c94b0e7baa3a"
+    }
+  ]
+}
