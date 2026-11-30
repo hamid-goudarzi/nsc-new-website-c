@@ -13,7 +13,7 @@
     "kicker": "Contact",
     "title": "Contact NSC.",
     "highlight": "Let’s break ground.",
-    "subtitle": "Send drawings, a tender package or a prequalification request. Call 604-644-5884 or email info@nscltd.ca.",
+    "subtitle": "Request a bid with the form below, or call 604-644-5884 or email info@nscltd.ca.",
     "image": {
       "_type": "image",
       "local": "gwide",
@@ -21,6 +21,14 @@
     }
   },
   "blocks": [
+    {
+      "_type": "bidForm",
+      "_key": "1b5d9febee02",
+      "anchor": "bid",
+      "kicker": "Request a bid",
+      "title": "Tell us about the project.",
+      "intro": "Fill in what you know and press send. It goes straight to our estimating team, and we reply within one business day. Only your name and email are required."
+    },
     {
       "items": [
         {

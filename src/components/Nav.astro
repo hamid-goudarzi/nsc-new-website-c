@@ -9,7 +9,7 @@ const isOn = n => active && (n._key === active || n.link.replace(/\.html.*$/, ''
   <a class="logo" href={pre || "./"}><img src={`${pre}nsc-logo.jpg`} alt="" width="96" height="96"><b>{settings.companyName}</b></a>
   <span class="sp"></span>
   {nav.map(n => <a class={`lk${isOn(n) ? ' on' : ''}`} href={href(n.link, pre)} aria-current={isOn(n) ? 'page' : undefined}>{n.label}</a>)}
-  <a class="btn btn-blue" href={`${pre}contact.html`}>Request a bid</a>
+  <a class="btn btn-blue" href={`${pre}contact.html#bid`}>Request a bid</a>
   <button class="pburger" type="button" aria-expanded="false" aria-controls="pmenu">Menu</button>
 </nav>
-<div class="pmenu" id="pmenu">{nav.map(n => <a href={href(n.link, pre)}>{n.label}</a>)}<a href={`${pre}contact.html`}>Contact</a><div class="menu-x"><a class="btn btn-blue" href={`${pre}contact.html`}>Request a bid</a><div class="menu-sub"><a href={`${pre}careers.html`}>Careers</a><a href={`${pre}markets.html`}>Markets</a><a href={`${pre}tenders.html`}>Tenders</a><a href={`${pre}areas/index.html`}>Areas we serve</a><a href={`${pre}clients.html`}>Clients</a></div><div class="menu-ct"><a href={tel(settings.phone)}>{settings.phone}</a><a href={`mailto:${settings.email}`}>{settings.email}</a></div></div></div>
+<div class="pmenu" id="pmenu">{nav.map(n => <a href={href(n.link, pre)}>{n.label}</a>)}<a href={`${pre}contact.html`}>Contact</a><div class="menu-x"><a class="btn btn-blue" href={`${pre}contact.html#bid`}>Request a bid</a><div class="menu-sub"><a href={`${pre}careers.html`}>Careers</a><a href={`${pre}markets.html`}>Markets</a><a href={`${pre}tenders.html`}>Tenders</a><a href={`${pre}areas/index.html`}>Areas we serve</a><a href={`${pre}clients.html`}>Clients</a></div><div class="menu-ct"><a href={tel(settings.phone)}>{settings.phone}</a><a href={`mailto:${settings.email}`}>{settings.email}</a></div></div></div>

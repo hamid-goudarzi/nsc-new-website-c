@@ -52,11 +52,7 @@ $$('.mate').forEach((m,i)=>{m.style.transitionDelay=(i%4*.07)+'s';io.observe(m)}
 
 /* jobs -> form */
 $$('.job').forEach(j=>j.addEventListener('click',()=>{$('#tJob').checked=true;$('#msg').value='Applying for: '+j.dataset.job}));
-$('#form').addEventListener('submit',e=>{e.preventDefault();const f=e.target,n=$('#note');if(!f.name.value.trim()||!f.email.value||!f.email.validity.valid){n.textContent='Add your name and a valid email so we can reply.';n.classList.remove('ok');return}
-  const to=f.dataset.to||'info@nscltd.ca',type=f.t.value,lines=[['Name',f.name.value],['Company',f.company.value],['Email',f.email.value],['Phone',f.phone.value],['Project location',f.city.value]].filter(x=>x[1].trim()).map(x=>x[0]+': '+x[1].trim());
-  const body=lines.join('\n')+'\n\n'+f.msg.value.trim();
-  location.href='mailto:'+to+'?subject='+encodeURIComponent(type+' request from '+f.name.value.trim())+'&body='+encodeURIComponent(body);
-  n.textContent='Your email app should open with the request filled in. If it does not, email '+to+'.';n.classList.add('ok')});
+/* the contact form is sent by assets/bid.js */
 
 /* scroll-driven effects */
 const nav=$('#nav'),hero=$('#top'),hv=$('#heroVid'),zoom=$('#zoom'),zm=$('#zoomMedia'),zi=$('#zoomImg');

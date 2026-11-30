@@ -4,6 +4,7 @@
 import Img from './Img.astro';
 import Cta from './Cta.astro';
 import Region from './Region.astro';
+import BidForm from './BidForm.astro';
 import { content } from '../lib/content.mjs';
 import { linkify, paras, pad2, initials, href, imgUrl, tagOf, tel, md, embedUrl } from '../lib/util.mjs';
 const { blocks = [], pre = '' } = Astro.props;
@@ -24,6 +25,7 @@ const pickProjects = b => (b.projects?.length ? b.projects : projects.filter(p =
 ---
 {groups.map(([b, ...more]) => {
   const t = b._type;
+  if (t === 'bidForm') return <BidForm b={b} pre={pre} />;
   if (t === 'numberedList') return (
     <section {...sec(b)}><div class="wrap">
       <div class="rg-h"><div>{b.kicker && <p class="mono kick">{b.kicker}</p>}<h2 class="h2">{b.title}</h2></div>{b.intro && <p class="rv" set:html={linkify(b.intro)} />}</div>

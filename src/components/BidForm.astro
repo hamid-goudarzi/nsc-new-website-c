@@ -1,0 +1,65 @@
+---
+// "Request a bid" web form (Contact page). Sends every answer by email to the company address through Web3Forms
+// (free form-to-email service; key in Admin -> Site settings -> "Web form key"). Without a key it falls back to
+// opening the visitor's email app with the request filled in. Sending logic: public/assets/bid.js.
+import { content } from '../lib/content.mjs';
+import { tel, assetVer } from '../lib/util.mjs';
+const { b = {}, pre = '' } = Astro.props;
+const { settings: s } = await content();
+const types = [['Bid / tender', 'Bid or tender'], ['Budget price', 'Budget price'], ['Prequalification', 'Prequalification'], ['Subcontractor or supplier', 'Subcontractor or supplier'], ['Other', 'Something else']];
+const roles = ['Owner or municipality', 'School district', 'Developer', 'General contractor or construction manager', 'Consultant or engineer', 'Other'];
+const work = ['Underground utilities', 'Excavation and earthworks', 'Site servicing', 'Roadworks, curb and sidewalk', 'Stormwater detention', 'Other'];
+---
+<section class="sec bidsec" id={b.anchor || 'bid'}>
+  <div class="wrap bid-g">
+    <div class="bid-l">
+      {b.kicker && <p class="mono kick">{b.kicker}</p>}
+      <h2 class="h2">{b.title || 'Request a bid.'}</h2>
+      <p>{b.intro || 'Tell us about the project and we will reply within one business day. Only your name and email are required.'}</p>
+      <p class="bid-alt">Prefer to call or email? <a href={tel(s.phone)}>{s.phone}</a> · <a href={`mailto:${s.email}`}>{s.email}</a></p>
+    </div>
+    <form class="bid" data-bid data-key={s.formKey || ''} data-to={s.email} novalidate>
+      <fieldset class="bid-s">
+        <legend>What do you need?</legend>
+        <div class="bid-chips" role="radiogroup" aria-label="Request type">
+          {types.map(([v, l], i) => <label><input type="radio" name="Request type" value={v} checked={i === 0}><span>{l}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset class="bid-s">
+        <legend>Your details</legend>
+        <div class="bid-row">
+          <label class="bf"><span>Name <i>required</i></span><input name="Name" autocomplete="name" required></label>
+          <label class="bf"><span>Company</span><input name="Company" autocomplete="organization"></label>
+          <label class="bf"><span>Email <i>required</i></span><input name="Email" type="email" autocomplete="email" required></label>
+          <label class="bf"><span>Phone</span><input name="Phone" type="tel" autocomplete="tel"></label>
+        </div>
+      </fieldset>
+      <fieldset class="bid-s" data-proj>
+        <legend>The project</legend>
+        <div class="bid-row">
+          <label class="bf"><span>Project name</span><input name="Project"></label>
+          <label class="bf"><span>Location</span><input name="Location" placeholder="City or address"></label>
+          <label class="bf"><span>You are the</span><select name="Your role"><option value="">Choose one</option>{roles.map(r => <option>{r}</option>)}</select></label>
+          <label class="bf"><span>Tender closing date</span><input name="Tender closing" type="date"></label>
+          <label class="bf"><span>Expected start</span><input name="Expected start" placeholder="e.g. Spring 2027"></label>
+          <label class="bf"><span>Link to drawings or tender documents</span><input name="Drawings link" type="url" inputmode="url" placeholder="Dropbox, OneDrive, BC Bid…"></label>
+        </div>
+        <p class="bf-l" id="bidWork">Work needed</p>
+        <div class="bid-chips multi" role="group" aria-labelledby="bidWork">
+          {work.map(w => <label><input type="checkbox" name="Work needed" value={w}><span>{w}</span></label>)}
+        </div>
+      </fieldset>
+      <label class="bf full"><span>Details</span><textarea name="Details" rows="5" placeholder="Scope, quantities, schedule, site conditions, questions…"></textarea></label>
+      <label class="bid-hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="bid-f">
+        <p class="bid-note" role="status" aria-live="polite">Large files? Send the link above, or email them to <a href={`mailto:${s.email}`}>{s.email}</a>.</p>
+        <button class="btn btn-blue" type="submit">Send request <span class="ar">→</span></button>
+      </div>
+      <div class="bid-done" hidden tabindex="-1">
+        <b>Thank you. Your request is with our estimating team.</b>
+        <p>We reply within one business day. For anything urgent, call <a href={tel(s.phone)}>{s.phone}</a>.</p>
+      </div>
+    </form>
+  </div>
+</section>
+<script is:inline src={`${pre}${assetVer('bid.js')}`} defer></script>

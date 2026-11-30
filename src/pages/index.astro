@@ -68,10 +68,10 @@ const ogImg = h.featureImage ? new URL(imgUrl(h.featureImage), canonical + '/').
 <nav class="nav" id="nav" aria-label="Main">
   <a class="logo" href="#top"><img src="nsc-logo.jpg" alt="NSC logo" width="96" height="96"><b>{s.companyName}</b></a>
   {(s.nav || []).map(n => <a class="lk" href={n.link.replace(/^index\.html(?=#)/, '')}>{n.label}</a>)}
-  <a class="btn btn-blue" href="contact.html">Request a bid <span class="ar">→</span></a>
+  <a class="btn btn-blue" href="contact.html#bid">Request a bid <span class="ar">→</span></a>
   <button class="burger" id="burger" type="button" aria-expanded="false">Menu</button>
 </nav>
-<div class="menu" id="menu">{(s.nav || []).map(n => <a href={n.link.replace(/^index\.html(?=#)/, '')}>{n.label}</a>)}<a href="contact.html">Contact</a><div class="menu-x"><a class="btn btn-blue" href="contact.html">Request a bid <span class="ar">→</span></a><div class="menu-sub"><a href="careers.html">Careers</a><a href="markets.html">Markets</a><a href="tenders.html">Tenders</a><a href="areas/index.html">Areas we serve</a></div><div class="menu-ct"><a href={tel(s.phone)}>{s.phone}</a><a href={`mailto:${s.email}`}>{s.email}</a></div></div></div>
+<div class="menu" id="menu">{(s.nav || []).map(n => <a href={n.link.replace(/^index\.html(?=#)/, '')}>{n.label}</a>)}<a href="contact.html">Contact</a><div class="menu-x"><a class="btn btn-blue" href="contact.html#bid">Request a bid <span class="ar">→</span></a><div class="menu-sub"><a href="careers.html">Careers</a><a href="markets.html">Markets</a><a href="tenders.html">Tenders</a><a href="areas/index.html">Areas we serve</a></div><div class="menu-ct"><a href={tel(s.phone)}>{s.phone}</a><a href={`mailto:${s.email}`}>{s.email}</a></div></div></div>
 
 <div class="hx" id="hx"><div class="hx-pin">
 <div class="hx-col" aria-hidden="true">{collage.map((im, i) => <figure class={`c${i}`}><Img image={im} sizes="(max-width:760px) 42vw, 20vw" alt="" /></figure>)}</div>
@@ -219,20 +219,21 @@ const ogImg = h.featureImage ? new URL(imgUrl(h.featureImage), canonical + '/').
       <div class="ct-links"><a href={`mailto:${s.email}`}>{s.email}</a><a href={tel(s.phone)}>{s.phone}</a></div>
       <div class="ct-offices">{(s.offices || []).map(o => <div><span class="mono" style="color:var(--dim)">{o.label}</span><p set:html={linkify(o.address)} /></div>)}</div>
     </div>
-    <form id="form" novalidate class="rv" data-to={s.email}>
+    <form id="form" novalidate class="rv" data-bid data-key={s.formKey || ''} data-to={s.email}>
       <div class="seg" role="radiogroup" aria-label="Inquiry type">
-        <label><input type="radio" name="t" value="Bid" checked><span>Bid / tender</span></label>
-        <label><input type="radio" name="t" value="Prequal"><span>Prequalification</span></label>
-        <label><input type="radio" name="t" value="Vendor"><span>Vendor</span></label>
-        <label><input type="radio" name="t" value="Job" id="tJob"><span>Careers</span></label>
+        <label><input type="radio" name="Request type" value="Bid / tender" checked><span>Bid / tender</span></label>
+        <label><input type="radio" name="Request type" value="Prequalification"><span>Prequalification</span></label>
+        <label><input type="radio" name="Request type" value="Subcontractor or supplier"><span>Vendor</span></label>
+        <label><input type="radio" name="Request type" value="Careers" id="tJob"><span>Careers</span></label>
       </div>
-      <div class="f"><input name="name" placeholder="Your name" aria-label="Name" autocomplete="name"></div>
-      <div class="f"><input name="company" placeholder="Company" aria-label="Company" autocomplete="organization"></div>
-      <div class="f"><input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email"></div>
-      <div class="f"><input name="phone" type="tel" placeholder="Phone" aria-label="Phone" autocomplete="tel"></div>
-      <div class="f full"><input name="city" placeholder="Project location" aria-label="Project location"></div>
-      <div class="f full"><textarea name="msg" id="msg" placeholder="Scope, schedule, tender date, drawings available…" aria-label="Project details"></textarea></div>
-      <div class="ff"><p id="note">We reply within one business day.</p><button class="btn btn-blue" type="submit">Send request <span class="ar">→</span></button></div>
+      <div class="f"><input name="Name" placeholder="Your name" aria-label="Name" autocomplete="name"></div>
+      <div class="f"><input name="Company" placeholder="Company" aria-label="Company" autocomplete="organization"></div>
+      <div class="f"><input name="Email" type="email" placeholder="Email" aria-label="Email" autocomplete="email"></div>
+      <div class="f"><input name="Phone" type="tel" placeholder="Phone" aria-label="Phone" autocomplete="tel"></div>
+      <div class="f full"><input name="Location" placeholder="Project location" aria-label="Project location"></div>
+      <div class="f full"><textarea name="Details" id="msg" placeholder="Scope, schedule, tender date, drawings available…" aria-label="Project details"></textarea></div>
+      <label class="bid-hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="ff"><p id="note" role="status" aria-live="polite">We reply within one business day. <a href="contact.html#bid">Full bid form →</a></p><button class="btn btn-blue" type="submit">Send request <span class="ar">→</span></button></div>
     </form>
   </div>
 </section>
@@ -252,5 +253,6 @@ const ogImg = h.featureImage ? new URL(imgUrl(h.featureImage), canonical + '/').
 
 <script is:inline src={assetVer('vendor/lenis.min.js')} defer></script>
 <script is:inline src={assetVer('home.js')} defer></script>
+<script is:inline src={assetVer('bid.js')} defer></script>
 </body>
 </html>
