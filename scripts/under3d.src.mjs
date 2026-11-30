@@ -138,6 +138,9 @@ export function mount(root) {
     };
     // vertical riser from y0 up to the surface, with a lid
     const riser = (x, y0, z, r, m, top, delay) => { cyl(r, top - y0, m, V(x, (top + y0) / 2, z), UP, delay, 14); cyl(r * 1.35, .05, cap, V(x, top + .03, z), UP, delay, 20); };
+    const old = mat('water', 0x6b7689, .75, { roughness: .8 });   // existing pipe the new work ties into
+    const oldS = mat('sanitary', 0x6b7689, .75, { roughness: .8 }), oldT = mat('storm', 0x6b7689, .75, { roughness: .8 });
+    const layer2 = m => m === fSan ? 'sanitary' : 'storm';
     // bell joints along the mains (one every pipe length), clear of the manholes
     const near = x => [-21, 0, 21].some(m => Math.abs(x - m) < 1.2);
     for (let x = -H + 2.25; x < H; x += 4.5) if (!near(x)) { cyl(.5, .16, fSan, V(x, sanY(x), sanZ), X, .3); cyl(.66, .18, fStorm, V(x, stY(x), stZ), X, .1); }
@@ -150,6 +153,13 @@ export function mount(root) {
         cyl(.22, .55, m, A.clone().addScaledVector(d, rMain + .2), d, delay); // wye branch
         cyl(.2, .14, m, A.clone().lerp(B, .55), d, delay + .2);               // joint on the service
         riser(xx, y1, s * 6.3, .14, iron2, .17, delay + .3);                  // inspection chamber riser at the property line
+        cyl(.21, .16, m, A.clone().lerp(B, .22), d, delay + .1);              // 45° bend after the wye
+        cyl(.2, .16, m, A.clone().lerp(B, .8), d, delay + .2);                // joint
+        cyl(.23, .42, m, B, d, delay + .3);                                   // inspection tee at the property line
+        cyl(.19, .3, m, V(xx, y1 + .25, s * 6.3), UP, delay + .3);            // riser fitting on the tee
+        const C = B.clone().add(V(0, .12, s * .38)), E = V(xx, y1 + .3, s * 8.1);
+        cyl(.21, .2, iron2, C, V(0, 0, s), delay + .4);                       // flexible coupling to the existing building sewer
+        pipe(layer2(m), [C.x, C.y, C.z], [E.x, E.y, E.z], .14, m === fSan ? oldS : oldT, delay + .4, 14);   // existing building sewer (grey)
       }
       // water service: tapping saddle and corporation stop at the main, curb stop and service box at the property line
       const A = V(x + 3, -1.55, 3.1), B = V(x + 3, -1.25, s * 6.3), d = B.clone().sub(A).normalize();
@@ -158,6 +168,9 @@ export function mount(root) {
       const cs = A.clone().lerp(B, (s * 5.7 - 3.1) / (s * 6.3 - 3.1));
       cyl(.09, .2, brass, cs, d, 2, 10);
       riser(cs.x, cs.y, cs.z, .05, iron, s > 0 ? .29 : .29, 2.1);
+      cyl(.1, .18, brass, B, d, 2.1, 10);                                     // compression coupling to the existing private service
+      pipe('water', [B.x, B.y, B.z], [B.x, B.y + .1, s * 8.1], .08, old, 2.2, 10);  // existing private water service (grey)
+      cyl(.095, .14, brass, A.clone().lerp(B, .5), d, 2, 10);                   // joint on the new service
     }
     // hydrant lead: tee on the main, concrete thrust block behind it, gate valve with valve box, bend under the hydrant
     cyl(.31, .55, fWat, V(-16, -1.55, 3.1), X, 1.8);
@@ -189,7 +202,6 @@ export function mount(root) {
       const hood = new THREE.Mesh(new THREE.TorusGeometry(.16, .06, 8, 16, Math.PI), fStorm); hood.position.set(x, -.95, s * (3.6 - .38)); hood.rotation.set(0, Math.PI / 2, Math.PI); world.add(hood); grow.push({ m: hood, delay: 1.3 });
     }
     // tie-ins: gate valve on the new main, a coupling, then the existing main (grey) beyond
-    const old = mat('water', 0x6b7689, .75, { roughness: .8 });
     for (const s of [-1, 1]) {
       gv(s * (TI - 1.2), -1.55, 3.1, X, .3, .17, .7);
       cyl(.34, .4, iron, V(s * TI, -1.55, 3.1), X, .7);
