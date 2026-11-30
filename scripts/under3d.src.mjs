@@ -96,7 +96,8 @@ export function mount(root) {
     pipe('water', [x + 3, -1.55, 3.1], [x + 3, -1.25, s * 6.3], .09, mWater, 1.9, 10);
   }
   // water main, services and the hydrant
-  pipe('water', [-H, -1.55, 3.1], [H, -1.55, 3.1], .24, mWater, .5, 20, 0x4f9dff);
+  const TI = 30;   // the two watermain tie-ins: new main between them, existing main beyond
+  pipe('water', [-TI, -1.55, 3.1], [TI, -1.55, 3.1], .24, mWater, .5, 20, 0x4f9dff);
   pipe('water', [-16, -1.55, 3.1], [-16, -1.55, 5], .12, mWater, 1.9, 14);
   pipe('water', [-16, -1.55, 5], [-16, .3, 5], .12, mWater, 2, 14);
   // fire hydrant on the sidewalk: yellow dry-barrel hydrant with base flange, barrel, bonnet, operating nut,
@@ -120,6 +121,80 @@ export function mount(root) {
     part(new THREE.CylinderGeometry(.12, .12, .06, 18), mDark, 0, .46, -.33, Math.PI / 2);
     part(new THREE.CylinderGeometry(.04, .04, .06, 5), mDark, 0, .46, -.39, Math.PI / 2);
     hy.rotation.y = -Math.PI / 5; hy.scale.setScalar(1.2);
+  }
+
+  // fittings: pipe joints, service wyes and saddles, valves, a hydrant tee with thrust block, tie-ins and
+  // inspection chambers at the property line (standard sewer and watermain details, drawn schematically)
+  {
+    const X = new THREE.Vector3(1, 0, 0), V = (...a) => new THREE.Vector3(...a);
+    const fm = (layer, c, e, o = {}) => mat(layer, c, 1, { emissive: e, roughness: .4, metalness: .35, ...o });
+    const fSan = fm('sanitary', 0xff8a7e, 0x8a1a14), fStorm = fm('storm', 0x7ff0a8, 0x11733a), fWat = fm('water', 0x9cc6ff, 0x124aa8);
+    const iron = fm('water', 0x3b4d6e, 0x0d1a33, { metalness: .55, roughness: .35 }), brass = fm('water', 0xe0ad52, 0x5a3a08, { metalness: .6, roughness: .3 });
+    const cap = mat('surface', 0x0a0d13, 1), conc = mat('water', 0x9aa3b0, .95, { roughness: .95 });
+    const ironS = fm('sanitary', 0x4a3a3c, 0x220c0a, { metalness: .4 }), ironT = fm('storm', 0x34463c, 0x0a2214, { metalness: .4 });
+    // a short cylinder centred at p, along direction d
+    const cyl = (r, len, m, p, d = UP, delay = 2, seg = 18) => {
+      const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), m); o.position.copy(p); o.quaternion.setFromUnitVectors(UP, d.clone().normalize()); world.add(o); grow.push({ m: o, delay }); return o;
+    };
+    // vertical riser from y0 up to the surface, with a lid
+    const riser = (x, y0, z, r, m, top, delay) => { cyl(r, top - y0, m, V(x, (top + y0) / 2, z), UP, delay, 14); cyl(r * 1.35, .05, cap, V(x, top + .03, z), UP, delay, 20); };
+    // bell joints along the mains (one every pipe length), clear of the manholes
+    const near = x => [-21, 0, 21].some(m => Math.abs(x - m) < 1.2);
+    for (let x = -H + 2.25; x < H; x += 4.5) if (!near(x)) { cyl(.5, .16, fSan, V(x, sanY(x), sanZ), X, .3); cyl(.66, .18, fStorm, V(x, stY(x), stZ), X, .1); }
+    for (let x = -TI + 3; x < TI; x += 6) if (Math.abs(x + 16) > .8) cyl(.3, .12, fWat, V(x, -1.55, 3.1), X, .6, 16);
+    // sewer services: wye fitting on the main, then an inspection chamber at the property line
+    for (const s of [-1, 1]) for (const x of [-25, -8.5, 8.5, 25]) {
+      for (const [m, iron2, xx, y0, z0, y1, rMain, delay] of [[fSan, ironS, x - 1.2, sanY(x), sanZ, -1.7, .44, 1.5], [fStorm, ironT, x + 1.2, stY(x), stZ, -1.5, .58, 1.6]]) {
+        const A = V(xx, y0, z0), B = V(xx, y1, s * 6.3), d = B.clone().sub(A).normalize();
+        cyl(rMain * 1.12, .62, m, A, X, delay);                               // wye sleeve on the main
+        cyl(.22, .55, m, A.clone().addScaledVector(d, rMain + .2), d, delay); // wye branch
+        cyl(.2, .14, m, A.clone().lerp(B, .55), d, delay + .2);               // joint on the service
+        riser(xx, y1, s * 6.3, .14, iron2, .17, delay + .3);                  // inspection chamber riser at the property line
+      }
+      // water service: tapping saddle and corporation stop at the main, curb stop and service box at the property line
+      const A = V(x + 3, -1.55, 3.1), B = V(x + 3, -1.25, s * 6.3), d = B.clone().sub(A).normalize();
+      cyl(.31, .3, fWat, A, X, 1.9, 16);
+      cyl(.075, .2, brass, A.clone().addScaledVector(d, .38), d, 1.9, 10);
+      const cs = A.clone().lerp(B, (s * 5.7 - 3.1) / (s * 6.3 - 3.1));
+      cyl(.09, .2, brass, cs, d, 2, 10);
+      riser(cs.x, cs.y, cs.z, .05, iron, s > 0 ? .29 : .29, 2.1);
+    }
+    // hydrant lead: tee on the main, concrete thrust block behind it, gate valve with valve box, bend under the hydrant
+    cyl(.31, .55, fWat, V(-16, -1.55, 3.1), X, 1.8);
+    cyl(.17, .42, fWat, V(-16, -1.55, 3.38), V(0, 0, 1), 1.8);
+    const tb = new THREE.Mesh(new THREE.BoxGeometry(.9, .7, .45), conc); tb.position.set(-16, -1.55, 2.6); world.add(tb); grow.push({ m: tb, delay: 1.8 });
+    const gv = (x, y, z, along, r, top, delay) => {        // gate valve: body, bonnet, then a valve box up to the surface
+      cyl(r, r * 3, iron, V(x, y, z), along, delay); cyl(r * .75, r * 1.6, iron, V(x, y + r * 1.3, z), UP, delay);
+      riser(x, y + r * 2.1, z, .13, iron, top, delay + .1);
+    };
+    gv(-16, -1.55, 4.15, V(0, 0, 1), .17, .29, 1.95);
+    const el = new THREE.Mesh(new THREE.SphereGeometry(.17, 16, 12), fWat); el.position.set(-16, -1.55, 5); world.add(el); grow.push({ m: el, delay: 2 });
+    // manholes: precast barrel joints, cone top, grade rings, ladder rungs and a frame under the lid
+    for (const x of [-21, 0, 21]) for (const [layer, z, y0, ring] of [['sanitary', sanZ, sanY(x) - .5, 0xe5483b], ['storm', stZ, stY(x) - .6, 0x2fbf6a]]) {
+      const jm = fm(layer, 0xd7dce4, 0x1a1f28, { metalness: .1, roughness: .8 }), rung = fm(layer, 0xf2f4f8, 0x30343c, { metalness: .7 });
+      const top = .12, h = top - y0, rAt = y => .95 - (.25 * (y - y0) / h);
+      for (let y = y0 + 1.1; y < top - .9; y += 1.1) cyl(rAt(y) + .05, .07, jm, V(x, y, z), UP, .9, 32);      // barrel section joints
+      cyl(.74, .5, jm, V(x, top - .55, z), UP, .95, 32);                                                     // cone / top section
+      for (const dy of [-.22, -.12]) cyl(.68, .06, jm, V(x, top + dy, z), UP, 1, 32);                        // grade rings
+      for (let y = y0 + .5; y < top - .4; y += .38) {                                                         // ladder rungs on the inside wall
+        const r = new THREE.Mesh(new THREE.TorusGeometry(.13, .018, 6, 14, Math.PI), rung); r.position.set(x - .55, y, z); r.rotation.set(0, Math.PI / 2, 0); world.add(r); grow.push({ m: r, delay: 1 });
+      }
+      const bench = new THREE.Mesh(new THREE.CylinderGeometry(.9, .95, .3, 32), jm); bench.position.set(x, y0 + .2, z); world.add(bench); grow.push({ m: bench, delay: .9 });   // concrete benching
+    }
+    // catch basins: frame and grate, sump, and a hooded outlet to the storm lead
+    for (const [x, s] of [[-12, 1], [-12, -1], [12, 1], [12, -1]]) {
+      const cb = fm('storm', 0xd7dce4, 0x1a1f28, { metalness: .1, roughness: .8 });
+      cyl(.5, .06, cb, V(x, .1, s * 3.6), UP, 1.2, 4).rotation.y = Math.PI / 4;
+      for (let i = -2; i <= 2; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, .55), fStorm); b.position.set(x + i * .13, .22, s * 3.6); world.add(b); grow.push({ m: b, delay: 1.2 }); }   // grate bars
+      const hood = new THREE.Mesh(new THREE.TorusGeometry(.16, .06, 8, 16, Math.PI), fStorm); hood.position.set(x, -.95, s * (3.6 - .38)); hood.rotation.set(0, Math.PI / 2, Math.PI); world.add(hood); grow.push({ m: hood, delay: 1.3 });
+    }
+    // tie-ins: gate valve on the new main, a coupling, then the existing main (grey) beyond
+    const old = mat('water', 0x6b7689, .75, { roughness: .8 });
+    for (const s of [-1, 1]) {
+      gv(s * (TI - 1.2), -1.55, 3.1, X, .3, .17, .7);
+      cyl(.34, .4, iron, V(s * TI, -1.55, 3.1), X, .7);
+      pipe('water', [s * TI, -1.55, 3.1], [s * H, -1.55, 3.1], .22, old, .6, 18);
+    }
   }
 
   // soft round sprite for particles
