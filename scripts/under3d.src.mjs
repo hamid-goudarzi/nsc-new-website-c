@@ -99,8 +99,28 @@ export function mount(root) {
   pipe('water', [-H, -1.55, 3.1], [H, -1.55, 3.1], .24, mWater, .5, 20, 0x4f9dff);
   pipe('water', [-16, -1.55, 3.1], [-16, -1.55, 5], .12, mWater, 1.9, 14);
   pipe('water', [-16, -1.55, 5], [-16, .3, 5], .12, mWater, 2, 14);
-  const hyd = new THREE.Mesh(new THREE.CylinderGeometry(.2, .24, 1.05, 18), mat('water', 0xffc233, 1, { emissive: 0x5a3f05 })); hyd.position.set(-16, .8, 5); world.add(hyd);
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(.22, 16, 10), mat('water', 0xffc233, 1, { emissive: 0x5a3f05 })); cap.position.set(-16, 1.36, 5); world.add(cap);
+  // fire hydrant on the sidewalk: yellow dry-barrel hydrant with base flange, barrel, bonnet, operating nut,
+  // two hose nozzles and a pumper nozzle facing the street
+  {
+    const Y = 0xffc233, hy = new THREE.Group(); hy.position.set(-16, .27, 5); world.add(hy);
+    const mBody = mat('water', Y, 1, { emissive: 0x6e4d00, roughness: .38, metalness: .08 });
+    const mDark = mat('water', 0xf0b41f, 1, { emissive: 0x4a3300, roughness: .45, metalness: .12 });
+    const prof = [[0, 0], [.3, 0], [.3, .05], [.24, .06], [.24, .1], [.18, .12], [.17, .7], [.235, .715], [.235, .78], [.2, .8], [.19, .86], [.16, .93], [.1, .98], [.06, 1], [0, 1]].map(([r, y]) => new THREE.Vector2(r, y));
+    hy.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 28), mBody));
+    const part = (g, m, x, y, z, rx = 0, rz = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); hy.add(o); return o; };
+    part(new THREE.CylinderGeometry(.055, .065, .09, 5), mDark, 0, 1.04, 0);                 // operating nut
+    for (const [r, y] of [[.27, .07], [.215, .79]]) for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; part(new THREE.CylinderGeometry(.018, .018, .035, 6), mDark, Math.cos(a) * r, y, Math.sin(a) * r); }   // flange bolts
+    // nozzles point along the hydrant's own axes; the group is turned so the pumper faces the road
+    for (const s of [-1, 1]) {                                                                    // hose nozzles, left and right
+      part(new THREE.CylinderGeometry(.065, .075, .16, 16), mBody, s * .22, .56, 0, 0, Math.PI / 2);
+      part(new THREE.CylinderGeometry(.085, .085, .05, 16), mDark, s * .32, .56, 0, 0, Math.PI / 2);
+      part(new THREE.CylinderGeometry(.03, .03, .05, 5), mDark, s * .37, .56, 0, 0, Math.PI / 2);
+    }
+    part(new THREE.CylinderGeometry(.1, .11, .16, 18), mBody, 0, .46, -.23, Math.PI / 2);      // pumper nozzle
+    part(new THREE.CylinderGeometry(.12, .12, .06, 18), mDark, 0, .46, -.33, Math.PI / 2);
+    part(new THREE.CylinderGeometry(.04, .04, .06, 5), mDark, 0, .46, -.39, Math.PI / 2);
+    hy.rotation.y = -Math.PI / 5; hy.scale.setScalar(1.2);
+  }
 
   // soft round sprite for particles
   const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
