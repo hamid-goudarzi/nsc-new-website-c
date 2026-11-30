@@ -302,3 +302,4 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 - Checks: build check (60 pages); guides and Sewer Contractor at 1440/390: no sideways scroll, no broken images, axe 0 violations.
 - Off-site to do (Hamid): Google reviews and photos; free profiles on CCIB, D&B, BBB (listing only), YP.ca, Bing Places, Apple Business Connect; ask clients and GCs to name and link NSC on project pages; LinkedIn posts per finished project; ZoomInfo and job ads.
 
+- Nov 30 2026: short addresses without .html (e.g. /sewer-contractor) now 308-redirect to the page for the 12 pages that had none (specialty pages, Clients, the three guides). New entries added in vercel.json; existing redirects unchanged.

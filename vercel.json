@@ -236,6 +236,16 @@
       "permanent": true
     },
     {
+      "source": "/:page(civil-subcontractor|clients|modular-classroom-site-guide|modular-classroom-site-servicing|municipal-contractor|roadworks-curb-sidewalk|seismic-upgrade-site-works|sewer-contractor|sewer-separation-guide|stormwater-detention|stormwater-detention-guide|watermain-contractor)",
+      "destination": "/:page.html",
+      "permanent": true
+    },
+    {
+      "source": "/:page(civil-subcontractor|clients|modular-classroom-site-guide|modular-classroom-site-servicing|municipal-contractor|roadworks-curb-sidewalk|seismic-upgrade-site-works|sewer-contractor|sewer-separation-guide|stormwater-detention|stormwater-detention-guide|watermain-contractor)/",
+      "destination": "/:page.html",
+      "permanent": true
+    },
+    {
       "source": "/projects",
       "has": [
         {
