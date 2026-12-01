@@ -9,7 +9,6 @@ There is no outside content service: the content, photos and full history all li
 
 ## How it fits together
 
-
 ```
 content/            all website text, as one JSON file per item (edited through /admin)
   home/ page/ project/ market/ person/ job/ projectsPage/ siteSettings/
