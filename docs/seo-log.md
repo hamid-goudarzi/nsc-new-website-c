@@ -323,3 +323,11 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 - Not reviewed: the hero films (video). The 18 photos uploaded to the Google Business Profile on Nov 30 should be checked against the list above.
 - Checks: build check passed (60 pages); axe and layout audit on all 60 pages at 1440 and 390.
 
+
+## Dec 1, 2026 — "Under the street" 3D: excavator, dump truck and crew (branch `site-crew-3d`, for review; not live)
+- New Blender models in the home page's 3D scene: a 25-tonne tracked excavator in NSC's yellow and black (no maker's name), a tandem dump truck, five schematic crew figures (white hard hats, royal blue vests with yellow-green stripes), a trench box, spoil pile, pipe length, cones and barricades. The NSC sticker (from the real 16x16 sticker print file) is on both sides of the boom, on the truck doors and box, and on the back of every vest.
+- They work in chapter 02 "Cut" (dig, swing, load the truck; spotter signals; pipe layers and labourer at the shored trench), fade out for the three underground chapters, and return in 06 "Restored" (excavator parked, truck pulls away loaded, cones and shoring gone). No new text on the page.
+- Safety in the scene follows the Dec 1 photo review: nobody inside the bucket's reach or beside the tracks, spotter on the sidewalk, trench shored.
+- Source: `blender/` (scripted; `npm run build:models` writes `public/assets/site3d.glb`, 341 KB, and `blender/site.blend`). Scene code: `scripts/under3d.src.mjs` (bundle 572 KB -> 653 KB). The model file loads only after the scene has started; if it fails, the scene runs as before. Reduced motion still gets the photo.
+- Truck is plain white for now: waiting for Hamid's photo of the real NSC truck to match colour and sticker position (one value, `BODY` in `blender/parts/truck.py`).
+- Checks: build check passed (60 pages); Playwright at 1440 and 390 for chapters Street, Cut, underground and Restored; 60 fps with and without the models; axe unchanged from the live site (only the existing "region" notice); Lighthouse mobile unchanged (the 3D files are not loaded during page load).

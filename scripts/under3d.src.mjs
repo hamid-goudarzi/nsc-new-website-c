@@ -1,10 +1,13 @@
 // Source of public/assets/under3d.js: the full-screen 3D scene in the home page's "Under the street" section.
 // Rebuild after editing:  npm run build:3d   (bundles this file with three.js into public/assets/under3d.js)
 // Scrolling through the section flies a camera through six chapters: street, cut, storm, sanitary, water, restored.
+// The excavator, dump truck, crew and site props are Blender models (blender/build_site.py -> public/assets/site3d.glb);
+// they work in the cut chapter, step aside underground and come back for the restored street.
 // The model is a schematic of the Kingston Road sewer separation (not to scale). What it shows comes from the project record:
 // new sanitary and storm mains side by side, manholes set in pairs, catch basins and storm leads, service connections to
 // every property, water services and a hydrant, then the restored street.
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 export function mount(root) {
   const stage = root.querySelector('.uw-pin'), cv = root.querySelector('canvas');
@@ -22,8 +25,8 @@ export function mount(root) {
   const rim = new THREE.DirectionalLight(0x4f86ff, 1.2); rim.position.set(-40, 10, -30); scene.add(rim);
 
   // layers: every material belongs to one layer so a layer can be dimmed or lit as a whole
-  const layers = { soil: [], surface: [], sanitary: [], storm: [], water: [] };
-  const dim = { soil: 1, surface: 1, sanitary: 1, storm: 1, water: 1 }, dimTo = { ...dim };
+  const layers = { soil: [], surface: [], sanitary: [], storm: [], water: [], site: [] };
+  const dim = { soil: 1, surface: 1, sanitary: 1, storm: 1, water: 1, site: 0 }, dimTo = { ...dim };
   const grow = [];   // pipes and manholes that extend as the street is cut open
   const world = new THREE.Group(); scene.add(world);
   // "solid" look: at the start and the end the street is a closed, pale model; underground it turns to dark glass
@@ -236,6 +239,64 @@ export function mount(root) {
     const p = new THREE.Points(g, m); p.frustumCulled = false; world.add(p); return { pos, g, n, fy, z, speed };
   });
 
+  // crew and machines: Blender models with named moving parts. The scene never waits for the file, and runs as before without it.
+  const RAD = Math.PI / 180, XA = new THREE.Vector3(1, 0, 0), qa = new THREE.Quaternion(), pa = new THREE.Vector3(), pb = new THREE.Vector3();
+  let site = null;
+  if (root.dataset.models) new GLTFLoader().load(new URL(root.dataset.models, document.baseURI).href, g => {
+    const n = name => g.scene.getObjectByName(name), seen = new Set();
+    g.scene.traverse(o => {
+      if (!o.isMesh) return;
+      const m = o.material; if (seen.has(m)) return; seen.add(m);
+      m.userData.base = m.opacity; m.userData.glass = m.opacity < 1; m.transparent = true; m.opacity = 0;
+      if (m.map) { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; m.map.anisotropy = 4; }   // the NSC sticker sits on top of the paint
+      layers.site.push(m);
+    });
+    const rams = []; g.scene.traverse(o => { if (o.name.startsWith('ramA_')) rams.push([o, n('ramB_' + o.name.slice(5))]); });
+    const person = k => ({ torso: n(`crew_${k}_torso`), l: n(`crew_${k}_armL`), r: n(`crew_${k}_armR`) });
+    site = {
+      g: g.scene, rams, house: n('ex_house'), boom: n('ex_boom'), stick: n('ex_stick'), bucket: n('ex_bucket'), dug: n('ex_load'),
+      truck: n('truck'), load: n('tr_load'), axles: ['f', 'r1', 'r2'].map(k => n('tr_axle_' + k)),
+      away: ['cones', 'barricade_1', 'barricade_2', 'trenchbox', 'spoil', 'pipe_length'].map(n),
+      spotter: person('spotter'), labourer: person('labourer'), pipeA: person('pipe_a'), pipeB: person('pipe_b'), operator: person('operator'),
+      pose: [0, 20, -80, 20], fill: 0,
+    };
+    site.x0 = site.truck.position.x; g.scene.visible = false; world.add(g.scene);
+  }, undefined, () => {});
+  // one dig cycle: [time 0..1, house swing, boom, stick, bucket] in degrees. Reach, dig, curl, lift, swing over the truck, tip, swing back.
+  // The reach stops short of the shored trench where the pipe layers work: nobody is ever inside the bucket's swing.
+  const SWING = -40, CYCLE = 9, DIG = [[0, 0, 24, -84, 38], [.2, 0, -3, -98, 10], [.3, 0, 8, -110, -62], [.42, 0, 50, -104, -78], [.58, SWING, 55, -110, -78],
+    [.66, SWING, 55, -104, 30], [.72, SWING, 55, -104, 30], [.9, 0, 42, -88, 34], [1, 0, 24, -84, 38]];
+  const PARKED = [0, 28, -138, -60];
+  function crew(t, dt, working) {
+    const s = site, k = Math.min(1, dt * 4), u = (t / CYCLE) % 1;
+    // excavator
+    let want = PARKED;
+    if (working) { let i = 0; while (DIG[i + 1][0] < u) i++; const a = DIG[i], b = DIG[i + 1], f = (u - a[0]) / (b[0] - a[0]), e = f * f * (3 - 2 * f); want = [1, 2, 3, 4].map(j => a[j] + (b[j] - a[j]) * e); }
+    for (let j = 0; j < 4; j++) s.pose[j] += (want[j] - s.pose[j]) * k;
+    s.house.rotation.y = s.pose[0] * RAD; s.boom.rotation.z = s.pose[1] * RAD; s.stick.rotation.z = s.pose[2] * RAD; s.bucket.rotation.z = s.pose[3] * RAD;
+    s.dug.visible = working && u > .27 && u < .63;
+    // truck: fills a little with every bucket; on the restored street it pulls away with a full box
+    const full = working ? (Math.floor(t / CYCLE) % 5 + (u > .63 ? 1 : 0)) / 5 : 1;
+    s.fill += (full - s.fill) * k; s.load.scale.y = .2 + .8 * s.fill; s.load.visible = s.fill > .04;
+    const gone = working ? 0 : 14.5 * dwell(cl((performance.now() - entered) / 1000 / 9 - .15)), turn = gone / .52;
+    s.truck.position.x = s.x0 - gone; for (const a of s.axles) a.rotation.z = turn;
+    for (const o of s.away) o.visible = working;
+    // crew: spotter signals, labourer shovels, pipe layers ready the next length, operator on the levers
+    const w = working ? 1 : 0, set = (o, a) => { o.rotation.z += (a - o.rotation.z) * k };
+    set(s.spotter.r, w * (2.55 + Math.sin(t * 3.1) * .32)); set(s.spotter.l, w * .15);
+    set(s.labourer.torso, -w * (.3 + Math.sin(t * 2.1) * .16)); set(s.labourer.r, w * (.75 + Math.sin(t * 2.1 + .6) * .4)); set(s.labourer.l, w * (.9 + Math.sin(t * 2.1 + .6) * .3));
+    set(s.pipeA.torso, -w * (.42 + Math.sin(t * 1.2) * .1)); set(s.pipeA.l, w * .9); set(s.pipeA.r, w * .9);
+    set(s.pipeB.l, w * (.25 + Math.sin(t * 1.5) * .12)); set(s.pipeB.r, w * (1.1 + Math.sin(t * 1.5) * .2));
+    set(s.operator.l, 1.1 + Math.sin(t * 2.3) * .08 * w); set(s.operator.r, 1.1 + Math.cos(t * 1.9) * .08 * w);
+    // hydraulic cylinders: each half points at the other's pin
+    s.g.updateMatrixWorld(true);
+    for (const [a, b] of s.rams) {
+      a.getWorldPosition(pa); b.getWorldPosition(pb);
+      a.parent.getWorldQuaternion(qa).invert(); a.quaternion.setFromUnitVectors(XA, v.copy(pb).sub(pa).normalize().applyQuaternion(qa));
+      b.parent.getWorldQuaternion(qa).invert(); b.quaternion.setFromUnitVectors(XA, v.copy(pa).sub(pb).normalize().applyQuaternion(qa));
+    }
+  }
+
   // camera: six key views, one per chapter; scrolling moves between them
   // [position, look-at, wide shot?]
   const KEYS = [
@@ -247,8 +308,8 @@ export function mount(root) {
     [[-36, 42, 60], [0, -1, 0], 1],
   ];
   const N = KEYS.length - 1;
-  // what each chapter shows: [solid street, surface, sanitary, storm, water]
-  const SHOW = [[1, 1, 1, 1, 1], [0, .55, 1, 1, 1], [0, .22, .08, 1, .08], [0, .22, 1, .08, .08], [0, .3, .08, .08, 1], [1, 1, 1, 1, 1]];
+  // what each chapter shows: [solid street, surface, sanitary, storm, water, crew and machines]
+  const SHOW = [[1, 1, 1, 1, 1, 0], [0, .55, 1, 1, 1, 1], [0, .22, .08, 1, .08, 0], [0, .22, 1, .08, .08, 0], [0, .3, .08, .08, 1, 0], [1, 1, 1, 1, 1, 1]];
   let posCurve, tgtCurve, W = 1, Hh = 1;
   function size() {
     W = stage.clientWidth; Hh = stage.clientHeight; if (!W || !Hh) return;
@@ -272,14 +333,14 @@ export function mount(root) {
     const step = now => { const k = Math.min(1, (now - t1) / dur), n = Math.floor(k * txt.length); let s = txt.slice(0, n); for (let i = n; i < txt.length; i++) s += txt[i] === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0]; el.textContent = k < 1 ? s : txt; if (k < 1 && el.dataset.run === String(t1)) requestAnimationFrame(step); else if (k >= 1) el.textContent = txt; };
     el.dataset.run = String(t1); requestAnimationFrame(step);
   }
-  let chapter = -1;
+  let chapter = -1, entered = 0;
   function setChapter(i) {
     if (i === chapter) return; chapter = i;
     caps.forEach((c, n) => { const on = n === i; c.classList.toggle('on', on); if (on) { const h = c.querySelector('h2,h3'); if (h) decode(h); } });
     rail.forEach((b, n) => { b.classList.toggle('on', n === i); if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     if (count) count.textContent = String(i + 1).padStart(2, '0');
     labels.forEach(l => l.el.classList.toggle('off', l.ch !== i));
-    const s = SHOW[i]; solidTo = s[0]; dimTo.surface = s[1]; dimTo.sanitary = s[2]; dimTo.storm = s[3]; dimTo.water = s[4];
+    const s = SHOW[i]; solidTo = s[0]; dimTo.surface = s[1]; dimTo.sanitary = s[2]; dimTo.storm = s[3]; dimTo.water = s[4]; dimTo.site = s[5]; entered = performance.now();
   }
   const scrollToChapter = i => { const top = root.getBoundingClientRect().top + scrollY + (i / N) * (root.offsetHeight - innerHeight) + 2; if (typeof lenis !== 'undefined' && lenis) lenis.scrollTo(top, { duration: 1.3 }); else scrollTo({ top, behavior: 'smooth' }); };
   rail.forEach((b, i) => b.addEventListener('click', () => scrollToChapter(i)));
@@ -313,6 +374,10 @@ export function mount(root) {
         else if (shell) { m.opacity = m.userData.line ? b * dim[key] * (1 - solid * .65) : (b + (1 - b) * solid) * (solid > .5 ? 1 : dim[key] + (1 - dim[key]) * solid * 2); if (m.userData.c1) m.color.copy(m.userData.c0).lerp(m.userData.c1, solid); const dw = solid > .97 && !!m.userData.c1; if (m.depthWrite !== dw) m.depthWrite = dw; }
         else m.opacity = b * dim[key];
       }
+    }
+    if (site) {   // machines are solid while they are on show, and only see-through while they fade in or out
+      const on = dim.site > .02; site.g.visible = on;
+      if (on) { const solidNow = dim.site > .985; for (const m of layers.site) { const tr = m.userData.glass || !solidNow; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } } crew(t, dt, chapter !== N); }
     }
     // pipes extend during the cut
     grown = cl((s - .3) / .9);

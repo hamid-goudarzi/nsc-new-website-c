@@ -1,6 +1,7 @@
 ---
 // "Under the street" on the home page: a full-screen 3D scene of the Kingston Road sewer separation.
 // Scrolling flies the camera through six chapters. Drawn by public/assets/under3d.js (source: scripts/under3d.src.mjs),
+// with the excavator, truck and crew models from public/assets/site3d.glb (source: blender/build_site.py),
 // loaded only when the section is near. Without it (no WebGL, reduced motion, no JavaScript) the section is a photo and
 // the same six captions as a plain list. Schematic, not to scale. Every sentence and number comes from the Kingston Road
 // project record (lede, scope, facts).
@@ -20,7 +21,7 @@ const chapters = [
 ];
 const nn = i => String(i + 1).padStart(2, '0');
 ---
-<section class="uw" id="built-below" aria-labelledby="uw-h" data-src={assetVer("under3d.js")}>
+<section class="uw" id="built-below" aria-labelledby="uw-h" data-src={assetVer("under3d.js")} data-models={assetVer("site3d.glb")}>
   <div class="uw-pin">
     <canvas aria-hidden="true"></canvas>
     {photo && <div class="uw-fallback"><Img image={photo} sizes="(max-width:900px) 100vw, 1300px" /></div>}
