@@ -25,8 +25,8 @@ export function mount(root) {
   const rim = new THREE.DirectionalLight(0x4f86ff, 1.2); rim.position.set(-40, 10, -30); scene.add(rim);
 
   // layers: every material belongs to one layer so a layer can be dimmed or lit as a whole
-  const layers = { soil: [], surface: [], sanitary: [], storm: [], water: [], site: [] };
-  const dim = { soil: 1, surface: 1, sanitary: 1, storm: 1, water: 1, site: 0 }, dimTo = { ...dim };
+  const layers = { soil: [], surface: [], sanitary: [], storm: [], water: [], site: [], trench: [] };
+  const dim = { soil: 1, surface: 1, sanitary: 1, storm: 1, water: 1, site: 0, trench: 0 }, dimTo = { ...dim };
   const grow = [];   // pipes and manholes that extend as the street is cut open
   const world = new THREE.Group(); scene.add(world);
   // "solid" look: at the start and the end the street is a closed, pale model; underground it turns to dark glass
@@ -60,7 +60,13 @@ export function mount(root) {
   // ground block (cut away so the pipes show) and the street on top
   const S = { depthWrite: false };
   const soil = box('soil', L, 7.2, 13, 0, -3.75, 0, 0x0b1322, .3, 0x3d5c92, .7, { depthWrite: false, roughness: 1 }, 0x6b7689); soil.renderOrder = -2;
-  box('surface', L, .3, 8, 0, 0, 0, 0x1c222d, .5, 0x6f86b3, .8, S, 0x3a404b);                                   // road
+  // road: laid in strips round the trench, so the piece over the trench (the lid) can be lifted out while the work is on.
+  // TRENCH is where blender/build_site.py puts the open cut: x from, x to, z from, z to (scene units).
+  const TRENCH = [-19.7, -11.65, .66, 2.24], [tx0, tx1, tz0, tz1] = TRENCH;
+  const road = (x0, x1, z0, z1) => box('surface', x1 - x0, .3, z1 - z0, (x0 + x1) / 2, 0, (z0 + z1) / 2, 0x1c222d, .5, null, 0, S, 0x3a404b);
+  road(-H, H, -4, tz0); road(-H, H, tz1, 4); road(-H, tx0, tz0, tz1); road(tx1, H, tz0, tz1);
+  const lid = road(tx0, tx1, tz0, tz1);
+  world.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(L, .3, 8)), lineMat('surface', 0x6f86b3, .8)));
   for (const s of [-1, 1]) {
     box('surface', L, .42, 2, 0, .06, s * 5, 0x566070, .62, 0x8ea3c8, .7, S, 0xcdd3de);                           // sidewalk
     box('surface', L, .22, 10, 0, .04, s * 11, 0x0f1620, .5, 0x2c3d5e, .6, S, 0xdde2ea);                           // lots
@@ -249,23 +255,29 @@ export function mount(root) {
       const m = o.material; if (seen.has(m)) return; seen.add(m);
       m.userData.base = m.opacity; m.userData.glass = m.opacity < 1; m.transparent = true; m.opacity = 0;
       if (m.map) { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; m.map.anisotropy = 4; }   // the NSC sticker sits on top of the paint
-      layers.site.push(m);
+      layers[m.name.startsWith('trench') ? 'trench' : 'site'].push(m);
     });
     const rams = []; g.scene.traverse(o => { if (o.name.startsWith('ramA_')) rams.push([o, n('ramB_' + o.name.slice(5))]); });
     const person = k => ({ torso: n(`crew_${k}_torso`), l: n(`crew_${k}_armL`), r: n(`crew_${k}_armR`) });
     site = {
       g: g.scene, rams, house: n('ex_house'), boom: n('ex_boom'), stick: n('ex_stick'), bucket: n('ex_bucket'), dug: n('ex_load'),
       truck: n('truck'), load: n('tr_load'), axles: ['f', 'r1', 'r2'].map(k => n('tr_axle_' + k)),
-      away: ['cones', 'barricade_1', 'barricade_2', 'trenchbox', 'spoil', 'pipe_length'].map(n),
+      away: ['cones', 'tape', 'barricade_1', 'barricade_2', 'pipe_length', 'crew_flagger_a', 'crew_flagger_b', 'car_1', 'car_2', 'car_3'].map(n),
       spotter: person('spotter'), labourer: person('labourer'), pipeA: person('pipe_a'), pipeB: person('pipe_b'), operator: person('operator'),
+      flagA: person('flagger_a'), flagB: person('flagger_b'), padA: n('paddle_a'), padB: n('paddle_b'), cars: [1, 2, 3].map(k => n('car_' + k)),
+      trench: n('trench'), tops: n('site').children.slice(),
       pose: [0, 20, -80, 20], fill: 0,
     };
     site.x0 = site.truck.position.x; g.scene.visible = false; world.add(g.scene);
   }, undefined, () => {});
-  // one dig cycle: [time 0..1, house swing, boom, stick, bucket] in degrees. Reach, dig, curl, lift, swing over the truck, tip, swing back.
-  // The reach stops short of the shored trench where the pipe layers work: nobody is ever inside the bucket's swing.
-  const SWING = -40, CYCLE = 9, DIG = [[0, 0, 24, -84, 38], [.2, 0, -3, -98, 10], [.3, 0, 8, -110, -62], [.42, 0, 50, -104, -78], [.58, SWING, 55, -110, -78],
-    [.66, SWING, 55, -104, 30], [.72, SWING, 55, -104, 30], [.9, 0, 42, -88, 34], [1, 0, 24, -84, 38]];
+  // one dig cycle: [time 0..1, house swing, boom, stick, bucket] in degrees. Reach, dig, curl, lift, tuck, swing round to the
+  // truck behind, tip, swing back. The swing goes over the closed side of the road, never over the open traffic lane, and the
+  // reach stops short of the shored trench where the pipe layers work: nobody is ever inside the bucket's swing.
+  const SWING = 180, CYCLE = 11, DIG = [[0, 0, 30, -100, 38], [.18, 0, -4, -98, 10], [.27, 0, 8, -110, -62], [.38, 0, 56, -136, -80], [.56, SWING, 58, -136, -80],
+    [.63, SWING, 58, -118, 25], [.7, SWING, 58, -118, 25], [.76, SWING, 58, -134, 30], [.93, 0, 48, -126, 34], [1, 0, 30, -100, 38]];
+  // one-lane traffic past the work, taken in turns: [first car goes, second follows, the car held at the other end goes], in seconds
+  const TRAFFIC = 18, sm = f => { f = cl(f); return f * f * (3 - 2 * f) }, laneZ = x => 1.8 - 3.6 * sm((x + 27.8) / 5.3) + 3.6 * sm((x - 8.5) / 5.5);
+  const start = f => { f = cl(f); return f < .2 ? 2.5 * f * f / .9 : (f - .1) / .9 }, stop = f => 1 - start(1 - f);   // pull away from rest / roll to a stop
   const PARKED = [0, 28, -138, -60];
   function crew(t, dt, working) {
     const s = site, k = Math.min(1, dt * 4), u = (t / CYCLE) % 1;
@@ -274,12 +286,12 @@ export function mount(root) {
     if (working) { let i = 0; while (DIG[i + 1][0] < u) i++; const a = DIG[i], b = DIG[i + 1], f = (u - a[0]) / (b[0] - a[0]), e = f * f * (3 - 2 * f); want = [1, 2, 3, 4].map(j => a[j] + (b[j] - a[j]) * e); }
     for (let j = 0; j < 4; j++) s.pose[j] += (want[j] - s.pose[j]) * k;
     s.house.rotation.y = s.pose[0] * RAD; s.boom.rotation.z = s.pose[1] * RAD; s.stick.rotation.z = s.pose[2] * RAD; s.bucket.rotation.z = s.pose[3] * RAD;
-    s.dug.visible = working && u > .27 && u < .63;
+    s.dug.visible = working && u > .24 && u < .61;
     // truck: fills a little with every bucket; on the restored street it pulls away with a full box
-    const full = working ? (Math.floor(t / CYCLE) % 5 + (u > .63 ? 1 : 0)) / 5 : 1;
+    const full = working ? (Math.floor(t / CYCLE) % 5 + (u > .61 ? 1 : 0)) / 5 : 1;
     s.fill += (full - s.fill) * k; s.load.scale.y = .2 + .8 * s.fill; s.load.visible = s.fill > .04;
-    const gone = working ? 0 : 14.5 * dwell(cl((performance.now() - entered) / 1000 / 9 - .15)), turn = gone / .52;
-    s.truck.position.x = s.x0 - gone; for (const a of s.axles) a.rotation.z = turn;
+    const gone = working ? 0 : 23 * dwell(cl((performance.now() - entered) / 1000 / 10 - .15)), turn = -gone / .52;
+    s.truck.position.x = s.x0 + gone; for (const a of s.axles) a.rotation.z = turn;
     for (const o of s.away) o.visible = working;
     // crew: spotter signals, labourer shovels, pipe layers ready the next length, operator on the levers
     const w = working ? 1 : 0, set = (o, a) => { o.rotation.z += (a - o.rotation.z) * k };
@@ -288,6 +300,20 @@ export function mount(root) {
     set(s.pipeA.torso, -w * (.42 + Math.sin(t * 1.2) * .1)); set(s.pipeA.l, w * .9); set(s.pipeA.r, w * .9);
     set(s.pipeB.l, w * (.25 + Math.sin(t * 1.5) * .12)); set(s.pipeB.r, w * (1.1 + Math.sin(t * 1.5) * .2));
     set(s.operator.l, 1.1 + Math.sin(t * 2.3) * .08 * w); set(s.operator.r, 1.1 + Math.cos(t * 1.9) * .08 * w);
+    // traffic: flagger A lets two cars through, then holds; flagger B lets the waiting car through the other way
+    if (working) {
+      const T = t % TRAFFIC, aGo = T < 8.6, bGo = T > 9.3 && T < 16.4;
+      s.padA.rotation.y += ((aGo ? Math.PI : 0) - s.padA.rotation.y) * k; s.padB.rotation.y += ((bGo ? Math.PI : 0) - s.padB.rotation.y) * k;
+      set(s.flagA.l, aGo ? .12 : 1.5); set(s.flagB.l, bGo ? .12 : 1.5);
+      const xs = [T < 7.5 ? -28.5 + 58.5 * start(T / 7.5) : T > 11.5 ? -31.6 + 3.1 * stop((T - 11.5) / 2) : 99,
+        T > 2 && T < 9 ? -31.6 + 61.6 * (T - 2) / 7 : 99,
+        T < 1.5 || T > 16 ? 99 : T < 4 ? 30 - 12.5 * stop((T - 1.5) / 2.5) : T < 9.6 ? 17.5 : 17.5 - 49.1 * start((T - 9.6) / 6.4)];
+      s.cars.forEach((c, i) => {
+        const x = xs[i], show = cl((x + 31.6) / 2.4) * cl((30 - x) / 2.4); c.visible = show > .02; if (!c.visible) return;
+        c.position.x = x; c.scale.setScalar(Math.max(.05, show));
+        if (i < 2) { c.position.z = laneZ(x); c.rotation.y = Math.atan(-(laneZ(x + .2) - laneZ(x - .2)) / .4); }
+      });
+    }
     // hydraulic cylinders: each half points at the other's pin
     s.g.updateMatrixWorld(true);
     for (const [a, b] of s.rams) {
@@ -308,8 +334,9 @@ export function mount(root) {
     [[-36, 42, 60], [0, -1, 0], 1],
   ];
   const N = KEYS.length - 1;
-  // what each chapter shows: [solid street, surface, sanitary, storm, water, crew and machines]
-  const SHOW = [[1, 1, 1, 1, 1, 0], [0, .55, 1, 1, 1, 1], [0, .22, .08, 1, .08, 0], [0, .22, 1, .08, .08, 0], [0, .3, .08, .08, 1, 0], [1, 1, 1, 1, 1, 1]];
+  // what each chapter shows: [solid street, surface, sanitary, storm, water, crew and machines, shored trench]
+  // The trench stays open (faintly, so the pipes read) from the cut until the street is restored.
+  const SHOW = [[1, 1, 1, 1, 1, 0, 0], [0, .55, 1, 1, 1, 1, 1], [0, .22, .08, 1, .08, 0, .1], [0, .22, 1, .08, .08, 0, .1], [0, .3, .08, .08, 1, 0, .1], [1, 1, 1, 1, 1, 1, 0]];
   let posCurve, tgtCurve, W = 1, Hh = 1;
   function size() {
     W = stage.clientWidth; Hh = stage.clientHeight; if (!W || !Hh) return;
@@ -340,7 +367,7 @@ export function mount(root) {
     rail.forEach((b, n) => { b.classList.toggle('on', n === i); if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     if (count) count.textContent = String(i + 1).padStart(2, '0');
     labels.forEach(l => l.el.classList.toggle('off', l.ch !== i));
-    const s = SHOW[i]; solidTo = s[0]; dimTo.surface = s[1]; dimTo.sanitary = s[2]; dimTo.storm = s[3]; dimTo.water = s[4]; dimTo.site = s[5]; entered = performance.now();
+    const s = SHOW[i]; solidTo = s[0]; dimTo.surface = s[1]; dimTo.sanitary = s[2]; dimTo.storm = s[3]; dimTo.water = s[4]; dimTo.site = s[5]; dimTo.trench = s[6]; entered = performance.now();
   }
   const scrollToChapter = i => { const top = root.getBoundingClientRect().top + scrollY + (i / N) * (root.offsetHeight - innerHeight) + 2; if (typeof lenis !== 'undefined' && lenis) lenis.scrollTo(top, { duration: 1.3 }); else scrollTo({ top, behavior: 'smooth' }); };
   rail.forEach((b, i) => b.addEventListener('click', () => scrollToChapter(i)));
@@ -375,9 +402,11 @@ export function mount(root) {
         else m.opacity = b * dim[key];
       }
     }
-    if (site) {   // machines are solid while they are on show, and only see-through while they fade in or out
-      const on = dim.site > .02; site.g.visible = on;
-      if (on) { const solidNow = dim.site > .985; for (const m of layers.site) { const tr = m.userData.glass || !solidNow; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } } crew(t, dt, chapter !== N); }
+    if (site) {   // machines and trench are solid while they are on show, and only see-through while they fade or stand back
+      const on = dim.site > .02, cut = dim.trench > .02; site.g.visible = on || cut; lid.visible = dim.trench < .5;
+      for (const o of site.tops) o.visible = o === site.trench ? cut : on;
+      for (const key of ['site', 'trench']) { const solidNow = dim[key] > .985; for (const m of layers[key]) { const tr = m.userData.glass || !solidNow; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } if (key === 'trench') m.depthWrite = solidNow; } }
+      if (on) crew(t, dt, chapter !== N);
     }
     // pipes extend during the cut
     grown = cl((s - .3) / .9);
