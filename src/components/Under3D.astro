@@ -13,7 +13,7 @@ const manholes = fact(/manhole/i) || '12', basins = fact(/catch/i) || '7', props
 const photo = [project?.heroImage, ...(project?.gallery || []).map(g => g.image || g)].filter(Boolean).find(i => i.local === 'kingston-manholes');
 const chapters = [
   ['Street', 'Under the street.', project?.lede || 'We separated the combined sewer into new sanitary and storm systems.'],
-  ['Cut', 'One sewer becomes two.', 'Layout, sawcutting, pre-locates and soil sampling come first. Then the new sanitary and storm mains go in, with manholes set in pairs.'],
+  ['Cut', 'Combined sewer separation.', 'The existing combined sewer carried sanitary flow and stormwater in a single pipe. After layout, sawcutting, pre-locates and soil sampling, we replaced it with a new sanitary main and a new storm main laid side by side, with manholes set in pairs.'],
   ['Storm', 'Storm system.', 'New storm sewer, 250 to 450 mm, with six storm manholes, catch basins and storm leads.'],
   ['Sanitary', 'Sanitary system.', 'New sanitary sewer, 250 to 375 mm, with six sanitary manholes and a sanitary connection to every property.'],
   ['Water', 'Water.', 'Water service renewals, a fire hydrant and two watermain tie-ins.'],
