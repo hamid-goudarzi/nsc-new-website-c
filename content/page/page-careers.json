@@ -16,8 +16,8 @@
     "subtitle": "We are growing across Metro Vancouver and the Fraser Valley, and we are hiring people who take pride in doing civil work safely and well.",
     "image": {
       "_type": "image",
-      "local": "mhcrew",
-      "alt": "NSC crew setting a precast manhole on Kingston Road"
+      "local": "kingston-shoring-crew",
+      "alt": "NSC crew in hard hats placing bedding around new PVC sewer pipe inside trench shoring on Kingston Road"
     }
   },
   "blocks": [
@@ -61,8 +61,8 @@
           "text": "Pipelayers, equipment operators, labourers, foremen and superintendents.",
           "image": {
             "_type": "image",
-            "local": "qe-pipelay",
-            "alt": "Crew laying PVC sewer pipe as the excavator places bedding"
+            "local": "guildford-watermain-valves",
+            "alt": "NSC crew installing new fire and domestic water mains with gate valves at Guildford Park Secondary, Surrey"
           },
           "_key": "0b49f6679047"
         },
@@ -81,8 +81,8 @@
           "text": "Construction technologists, EITs, QA/QC and utility coordination.",
           "image": {
             "_type": "image",
-            "local": "ubc-chamber",
-            "alt": "Crew setting a precast chamber with electrical ducts in the excavation"
+            "local": "agnes-bulk-excavation",
+            "alt": "NSC excavator and grade checker in the bulk excavation for the building footprint"
           },
           "_key": "7ed50b1bc743"
         }

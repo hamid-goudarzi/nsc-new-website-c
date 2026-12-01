@@ -78,48 +78,6 @@ addEventListener('resize',frame);frame();
 })();
 
 
-(() => {
-  if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ex=document.getElementById('exc'); document.documentElement.classList.add('exc-on');
-  const S=68/68; let mx=-100,my=-100,x=-100,y=-100,lastX=0,flip=false,seen=false,moveT=0;
-  const HX=4,HY=4; // bucket teeth = hotspot
-  addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse')return;
-    mx=e.clientX;my=e.clientY;
-    if(!seen){x=mx;y=my;seen=true;ex.classList.add('show')}
-    const dx=mx-lastX; if(Math.abs(dx)>3){const f=dx>0; if(f!==flip){flip=f;ex.classList.toggle('flip',flip)}} lastX=mx;
-    ex.classList.add('move');clearTimeout(moveT);moveT=setTimeout(()=>ex.classList.remove('move'),140);
-    const t=e.target;
-    const field=t.closest&&t.closest('input:not([type=radio]),textarea');
-    ex.classList.toggle('off',!!field);
-    ex.classList.toggle('hov',!field&&!!(t.closest&&t.closest('a,button,.tile,.scard,label')));
-  },{passive:true});
-  document.addEventListener('pointerleave',()=>ex.classList.remove('show'));
-  document.addEventListener('pointerenter',()=>{if(seen)ex.classList.add('show')});
-  addEventListener('blur',()=>ex.classList.remove('show'));
-  function loop(){
-    const k=reduced?1:.35; x+=(mx-x)*k; y+=(my-y)*k;
-    ex.style.transform=`translate3d(${x-HX}px,${y-HY}px,0)`;
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-  addEventListener('pointerdown',e=>{
-    if(e.pointerType!=='mouse'||ex.classList.contains('off'))return;
-    ex.classList.remove('dig');void ex.offsetWidth;ex.classList.add('dig');
-    if(reduced)return;
-    for(let i=0;i<9;i++){
-      const d=document.createElement('i');d.className='dirt d'+(1+i%3);document.body.appendChild(d);
-      const a=(flip?-1:1)*(Math.random()*1.1+.2)+(flip?0:Math.PI)*0, sp=40+Math.random()*60;
-      const vx=(flip?1:-1)*(10+Math.random()*50), vy=-(30+Math.random()*60);
-      const sz=3+Math.random()*4;d.style.width=d.style.height=sz+'px';
-      d.animate([{transform:`translate(${e.clientX}px,${e.clientY}px) rotate(0)`,opacity:1},
-                 {transform:`translate(${e.clientX+vx}px,${e.clientY+vy*.6}px) rotate(120deg)`,opacity:1,offset:.45},
-                 {transform:`translate(${e.clientX+vx*1.4}px,${e.clientY+40+Math.random()*30}px) rotate(260deg)`,opacity:0}],
-                {duration:700+Math.random()*300,easing:'cubic-bezier(.3,.6,.5,1)'}).onfinish=()=>d.remove();
-    }
-  });
-})();
 
 /* Shine on real NSC logos inside photos (same as site.js). */
 (()=>{

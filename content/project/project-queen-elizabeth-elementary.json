@@ -109,24 +109,6 @@
     },
     {
       "_type": "image",
-      "local": "qe-pipelay",
-      "alt": "Crew laying PVC sewer pipe as the excavator places bedding",
-      "_key": "cf3939fd30ea"
-    },
-    {
-      "_type": "image",
-      "local": "qe-trench",
-      "alt": "Crew member in a deep utility trench with excavator",
-      "_key": "d4c8e03b3357"
-    },
-    {
-      "_type": "image",
-      "local": "qe-storm",
-      "alt": "Twin corrugated storm pipes installed in the trench",
-      "_key": "4a6c5bcc67f9"
-    },
-    {
-      "_type": "image",
       "local": "qe-sidewalk",
       "alt": "New concrete sidewalk along the road frontage",
       "_key": "ec5b502b32af"

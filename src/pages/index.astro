@@ -64,7 +64,6 @@ const ogImg = h.featureImage ? new URL(imgUrl(h.featureImage), canonical + '/').
 </head>
 <body>
 <div class="intro" aria-hidden="true"><i class="it"></i><i class="ib"></i><div class="im"><img src="nsc-logo.jpg" alt="" width="96" height="96"><span></span><b>Built below. Trusted above.</b></div></div>
-<div class="exc" id="exc" aria-hidden="true" set:html={svgs.exc}></div>
 <nav class="nav" id="nav" aria-label="Main">
   <a class="logo" href="#top"><img src="nsc-logo.jpg" alt="NSC logo" width="96" height="96"><b>{s.companyName}</b></a>
   {(s.nav || []).map(n => <a class="lk" href={n.link.replace(/^index\.html(?=#)/, '')}>{n.label}</a>)}

@@ -212,8 +212,8 @@
       "text": "We separated the combined sewer on Western Crescent and Kingston Road into new sanitary and storm systems. Twelve new manholes, fifteen properties reconnected, prime contract.",
       "image": {
         "_type": "image",
-        "local": "mh2",
-        "alt": "CAT excavator over two new precast manholes on Kingston Road, University Endowment Lands"
+        "local": "kingston-manholes",
+        "alt": "Two new precast manholes set in the excavation with an NSC excavator behind, Kingston Road, University Endowment Lands"
       },
       "caption": "Twin manholes · UEL",
       "_key": "5b08932dc2eb"
@@ -268,10 +268,10 @@
       "text": "Our first prime contract with the City of Surrey: utility improvements through a live neighbourhood.",
       "image": {
         "_type": "image",
-        "local": "nsurrey-excavator",
-        "alt": "Excavator opening a service trench as crew work in the cut, North Surrey"
+        "local": "nsurrey-manhole",
+        "alt": "New PVC connection inside a sanitary manhole, North Surrey"
       },
-      "caption": "Service trench · Surrey",
+      "caption": "New sanitary connection · Surrey",
       "_key": "8989ad59be8c"
     }
   ],
@@ -283,10 +283,10 @@
     {
       "image": {
         "_type": "image",
-        "local": "mhcrew",
-        "alt": "NSC crew setting a precast manhole on Kingston Road, University Endowment Lands"
+        "local": "kingston-shoring-crew",
+        "alt": "NSC crew in hard hats placing bedding around new PVC sewer pipe inside trench shoring on Kingston Road"
       },
-      "caption": "Setting a manhole · UEL",
+      "caption": "Pipe bedding in trench shoring · UEL",
       "project": {
         "_type": "reference",
         "_ref": "project-kingston-road-sewer-separation"
@@ -309,10 +309,10 @@
     {
       "image": {
         "_type": "image",
-        "local": "pipes",
-        "alt": "New PVC sewer pipe in the trench on Kingston Road, University Endowment Lands"
+        "local": "kingston-trench-crew",
+        "alt": "NSC excavator over a shored trench as the crew lays new sewer pipe on Kingston Road"
       },
-      "caption": "Sewer pipe · UEL",
+      "caption": "Shored trench · UEL",
       "project": {
         "_type": "reference",
         "_ref": "project-kingston-road-sewer-separation"
@@ -361,13 +361,13 @@
     {
       "image": {
         "_type": "image",
-        "local": "mhpit",
-        "alt": "NSC crew working in a manhole excavation on Kingston Road, University Endowment Lands"
+        "local": "agnes-manhole-shoring",
+        "alt": "NSC crew member setting a manhole base inside a shoring box"
       },
-      "caption": "Manhole crew · UEL",
+      "caption": "Manhole base in shoring · New Westminster",
       "project": {
         "_type": "reference",
-        "_ref": "project-kingston-road-sewer-separation"
+        "_ref": "project-agnes-supportive-housing"
       },
       "_key": "dd36668c969a"
     },

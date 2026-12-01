@@ -17,8 +17,8 @@
   "order": 180,
   "heroImage": {
     "_type": "image",
-    "local": "nsurrey-excavator",
-    "alt": "Excavator opening a service trench as crew work in the cut, North Surrey"
+    "local": "nsurrey-manhole",
+    "alt": "New PVC connection inside a sanitary manhole, North Surrey"
   },
   "details": [
     {
@@ -51,18 +51,6 @@
   "facts": [],
   "timeline": [],
   "gallery": [
-    {
-      "_type": "image",
-      "local": "nsurrey-trench-pipe",
-      "alt": "Crew connecting a new PVC service lateral in the trench",
-      "_key": "1dd2db3a3068"
-    },
-    {
-      "_type": "image",
-      "local": "nsurrey-lateral",
-      "alt": "Worker bedding a new PVC sewer pipe in a trench",
-      "_key": "e531f69c6fe3"
-    },
     {
       "_type": "image",
       "local": "nsurrey-manhole",

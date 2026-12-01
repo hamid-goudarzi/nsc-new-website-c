@@ -72,7 +72,7 @@ export function mount(root) {
   const mStorm = mat('storm', 0x2fbf6a, 1, { emissive: 0x11733a, roughness: .35 });
   const mWater = mat('water', 0x2f8bff, 1, { emissive: 0x124aa8, roughness: .3 });
   const mMhS = mat('sanitary', 0xb9c0cb, .96, { roughness: .9 }), mMhT = mat('storm', 0xb9c0cb, .96, { roughness: .9 });
-  const sanY = x => -4.75 + (x + H) * .006, stY = x => -3.75 + (x + H) * .006, sanZ = -1.45, stZ = 1.45;
+  const sanY = x => -5 + (x + H) * .006, stY = x => -3.75 + (x + H) * .006, sanZ = -1.45, stZ = 1.45;
   pipe('sanitary', [-H, sanY(-H), sanZ], [H, sanY(H), sanZ], .44, mSan, .2, 28, 0xff5a4a);
   pipe('storm', [-H, stY(-H), stZ], [H, stY(H), stZ], .58, mStorm, 0, 28, 0x39e07f);
   // manholes in pairs, with lids in the road
@@ -84,16 +84,23 @@ export function mount(root) {
     }
   }
   // catch basins at the curb with storm leads
+  const CBZ = 2.5, SVZ = 2.5;   // where the storm lead and the sanitary services turn, clear of the storm and water mains
   for (const [x, s] of [[-12, 1], [-12, -1], [12, 1], [12, -1]]) {
-    box('storm', .95, 1.5, .95, x, -.62, s * 3.6, 0xb9c0cb, .96, null, 0, { roughness: .9 });
+    box('storm', .95, 1.3, .95, x, -.52, s * 3.6, 0xb9c0cb, .96, null, 0, { roughness: .9 });   // bottom stays above the water main
     box('storm', .8, .04, .6, x, .18, s * 3.6, 0x0a0d13, 1, 0x2fbf6a, 1);
-    pipe('storm', [x, -1.15, s * 3.6], [x, stY(x), stZ], .2, mStorm, 1.3, 16);
+    if (s > 0) {   // water-main side: out of the basin above the water main, then down to the storm main (no pipe passes through another)
+      pipe('storm', [x, -.8, 3.3], [x, -.86, CBZ], .2, mStorm, 1.3, 16);
+      pipe('storm', [x, -.86, CBZ], [x, stY(x), stZ], .2, mStorm, 1.35, 16);
+    } else pipe('storm', [x, -.8, -3.3], [x, stY(x), stZ], .2, mStorm, 1.3, 16);
   }
   // sanitary and storm service connections to every property
   for (const s of [-1, 1]) for (const x of [-25, -8.5, 8.5, 25]) {
-    pipe('sanitary', [x - 1.2, sanY(x), sanZ], [x - 1.2, -1.7, s * 6.3], .16, mSan, 1.5, 14);
+    if (s > 0) {   // crossing side: nearly level under the storm main, then up to the property line
+      pipe('sanitary', [x - 1.2, sanY(x), sanZ], [x - 1.2, sanY(x) + .04, SVZ], .16, mSan, 1.5, 14);
+      pipe('sanitary', [x - 1.2, sanY(x) + .04, SVZ], [x - 1.2, -1.7, s * 6.3], .16, mSan, 1.55, 14);
+    } else pipe('sanitary', [x - 1.2, sanY(x), sanZ], [x - 1.2, -1.7, s * 6.3], .16, mSan, 1.5, 14);
     pipe('storm', [x + 1.2, stY(x), stZ], [x + 1.2, -1.5, s * 6.3], .16, mStorm, 1.6, 14);
-    pipe('water', [x + 3, -1.55, 3.1], [x + 3, -1.25, s * 6.3], .09, mWater, 1.9, 10);
+    pipe('water', [x + 2.6, -1.55, 3.1], [x + 2.6, -1.25, s * 6.3], .09, mWater, 1.9, 10);
   }
   // water main, services and the hydrant
   const TI = 30;   // the two watermain tie-ins: new main between them, existing main beyond
@@ -148,9 +155,12 @@ export function mount(root) {
     // sewer services: wye fitting on the main, then an inspection chamber at the property line
     for (const s of [-1, 1]) for (const x of [-25, -8.5, 8.5, 25]) {
       for (const [m, iron2, xx, y0, z0, y1, rMain, delay] of [[fSan, ironS, x - 1.2, sanY(x), sanZ, -1.7, .44, 1.5], [fStorm, ironT, x + 1.2, stY(x), stZ, -1.5, .58, 1.6]]) {
-        const A = V(xx, y0, z0), B = V(xx, y1, s * 6.3), d = B.clone().sub(A).normalize();
-        cyl(rMain * 1.12, .62, m, A, X, delay);                               // wye sleeve on the main
-        cyl(.22, .55, m, A.clone().addScaledVector(d, rMain + .2), d, delay); // wye branch
+        const A0 = V(xx, y0, z0), B = V(xx, y1, s * 6.3);
+        const turn = m === fSan && s > 0 ? V(xx, y0 + .04, SVZ) : null;        // sanitary service that passes under the storm main
+        const d0 = (turn || B).clone().sub(A0).normalize(), A = turn || A0, d = B.clone().sub(A).normalize();
+        cyl(rMain * 1.12, .62, m, A0, X, delay);                              // wye sleeve on the main
+        cyl(.22, .55, m, A0.clone().addScaledVector(d0, rMain + .2), d0, delay); // wye branch
+        if (turn) { const el = new THREE.Mesh(new THREE.SphereGeometry(.2, 16, 12), m); el.position.copy(turn); world.add(el); grow.push({ m: el, delay: delay + .05 }); }   // bend
         cyl(.2, .14, m, A.clone().lerp(B, .55), d, delay + .2);               // joint on the service
         riser(xx, y1, s * 6.3, .14, iron2, .17, delay + .3);                  // inspection chamber riser at the property line
         cyl(.21, .16, m, A.clone().lerp(B, .22), d, delay + .1);              // 45° bend after the wye
@@ -162,7 +172,7 @@ export function mount(root) {
         pipe(layer2(m), [C.x, C.y, C.z], [E.x, E.y, E.z], .14, m === fSan ? oldS : oldT, delay + .4, 14);   // existing building sewer (grey)
       }
       // water service: tapping saddle and corporation stop at the main, curb stop and service box at the property line
-      const A = V(x + 3, -1.55, 3.1), B = V(x + 3, -1.25, s * 6.3), d = B.clone().sub(A).normalize();
+      const A = V(x + 2.6, -1.55, 3.1), B = V(x + 2.6, -1.25, s * 6.3), d = B.clone().sub(A).normalize();
       cyl(.31, .3, fWat, A, X, 1.9, 16);
       cyl(.075, .2, brass, A.clone().addScaledVector(d, .38), d, 1.9, 10);
       const cs = A.clone().lerp(B, (s * 5.7 - 3.1) / (s * 6.3 - 3.1));
@@ -199,7 +209,8 @@ export function mount(root) {
       const cb = fm('storm', 0xd7dce4, 0x1a1f28, { metalness: .1, roughness: .8 });
       cyl(.5, .06, cb, V(x, .1, s * 3.6), UP, 1.2, 4).rotation.y = Math.PI / 4;
       for (let i = -2; i <= 2; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, .55), fStorm); b.position.set(x + i * .13, .22, s * 3.6); world.add(b); grow.push({ m: b, delay: 1.2 }); }   // grate bars
-      const hood = new THREE.Mesh(new THREE.TorusGeometry(.16, .06, 8, 16, Math.PI), fStorm); hood.position.set(x, -.95, s * (3.6 - .38)); hood.rotation.set(0, Math.PI / 2, Math.PI); world.add(hood); grow.push({ m: hood, delay: 1.3 });
+      if (s > 0) { const el = new THREE.Mesh(new THREE.SphereGeometry(.22, 16, 12), fStorm); el.position.set(x, -.86, CBZ); world.add(el); grow.push({ m: el, delay: 1.35 }); }
+      const hood = new THREE.Mesh(new THREE.TorusGeometry(.16, .06, 8, 16, Math.PI), fStorm); hood.position.set(x, -.8, s * (3.6 - .38)); hood.rotation.set(0, Math.PI / 2, Math.PI); world.add(hood); grow.push({ m: hood, delay: 1.3 });
     }
     // tie-ins: gate valve on the new main, a coupling, then the existing main (grey) beyond
     for (const s of [-1, 1]) {

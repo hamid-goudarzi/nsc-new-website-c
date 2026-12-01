@@ -17,8 +17,8 @@
   "order": 190,
   "heroImage": {
     "_type": "image",
-    "local": "brighouse-chamber",
-    "alt": "NSC crew setting a precast valve chamber with an excavator at Brighouse Elementary"
+    "local": "brighouse-hydrant",
+    "alt": "New fire hydrant and valve chamber installation at Brighouse Elementary"
   },
   "details": [
     {
@@ -59,12 +59,6 @@
     ]
   },
   "gallery": [
-    {
-      "_type": "image",
-      "local": "brighouse-hydrant",
-      "alt": "New fire hydrant and valve chamber installation at Brighouse Elementary",
-      "_key": "1287e4e47250"
-    },
     {
       "_type": "image",
       "local": "brighouse-fittings",

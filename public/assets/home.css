@@ -78,34 +78,6 @@ section{position:relative}
 .slide-cap i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;animation:bar 24s linear infinite}
 .slide-cap i:nth-child(2)::after{animation-delay:6s}.slide-cap i:nth-child(3)::after{animation-delay:12s}.slide-cap i:nth-child(4)::after{animation-delay:18s}
 @keyframes bar{0%{transform:scaleX(0)}25%{transform:scaleX(1);opacity:1}26%{opacity:0}100%{opacity:0}}
-/* excavator cursor */
-@media (hover:hover) and (pointer:fine){
-  html.exc-on,html.exc-on *{cursor:none!important}
-  html.exc-on input:not([type=radio]),html.exc-on textarea{cursor:text!important}
-  html.exc-on select{cursor:pointer!important}
-}
-.exc{position:fixed;left:0;top:0;width:68px;height:51px;z-index:300;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform}
-.exc.show{opacity:1}
-.exc.off{opacity:0}
-.exc svg{width:100%;height:100%;display:block;overflow:visible;transform-origin:4px 4px;transition:transform .35s var(--ease);filter:drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 6px rgba(122,166,255,.55)) drop-shadow(0 6px 8px rgba(0,0,0,.5))}
-.exc.flip svg{transform:scaleX(-1)}
-.exc .nsc{transform-box:fill-box;transform-origin:center;transition:transform .35s var(--ease)}
-.exc.flip .nsc{transform:scaleX(-1)}
-.exc .arm{transform-box:view-box;transform-origin:36px 29px;transition:transform .35s var(--ease)}
-.exc .stick{transform-box:view-box;transform-origin:19px 11px;transition:transform .35s var(--ease)}
-.exc .cabg{transform-box:view-box;transform-origin:44px 40px;transition:transform .35s var(--ease)}
-.exc.hov .arm{transform:rotate(9deg)}
-.exc.hov .stick{transform:rotate(-14deg)}
-.exc.hov .cabg{transform:translateY(-1px)}
-.exc.dig .arm{animation:dig .55s var(--ease)}
-.exc.dig .stick{animation:dig2 .55s var(--ease)}
-@keyframes dig{0%{transform:rotate(0)}35%{transform:rotate(-10deg)}70%{transform:rotate(6deg)}100%{transform:rotate(0)}}
-@keyframes dig2{0%{transform:rotate(0)}35%{transform:rotate(22deg)}70%{transform:rotate(-18deg)}100%{transform:rotate(0)}}
-.exc .trk{animation:trk .6s linear infinite paused}
-.exc.move .trk{animation-play-state:running}
-@keyframes trk{to{stroke-dashoffset:-6}}
-.dirt{position:fixed;left:0;top:0;width:5px;height:5px;z-index:299;pointer-events:none;background:#7a5a3a;border-radius:1px}
-.dirt.d2{background:#a07a52}.dirt.d3{background:#5b4029}
 @media (prefers-reduced-motion:reduce){.slides img:first-child{opacity:1}}
 /* field gallery */
 .field{padding-block:clamp(70px,9vw,120px);overflow:hidden}
