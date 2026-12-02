@@ -85,6 +85,13 @@
       "buttonLink": "safety.html"
     },
     {
+      "_type": "richText",
+      "kicker": "Bulk excavation",
+      "title": "Bulk excavation on our recent projects.",
+      "body": "- **Guildford Park Secondary, Surrey:** bulk excavation for a major school addition beside the sports field, including the pit for an underground stormwater detention tank. [See the project](projects/guildford-park-secondary.html)\n- **Agnes Supportive Housing, New Westminster:** street-front and bulk excavation for the building footprint, working for Keller Construction. [See the project](projects/agnes-supportive-housing.html)\n- **UBC Digital Design Studio, Vancouver:** bulk excavation on an active campus, with a trench shoring box beside the building, working for Kinetic Construction. [See the project](projects/ubc-digital-design-studio.html)\n- **George Greenaway Elementary, Surrey:** stripping and stockpiling, the building pad with drain rock, and footing trenches for a school addition, from August to December 2025. [See the project](projects/george-greenaway-elementary.html)\n\nEvery bulk excavation starts with locates, ends with a pad or subgrade ready for the next trade, and includes hauling of surplus material.",
+      "_key": "d87c1e85f81e"
+    },
+    {
       "_type": "projectsGrid",
       "_key": "b25d6c082ae5",
       "kicker": "Projects",

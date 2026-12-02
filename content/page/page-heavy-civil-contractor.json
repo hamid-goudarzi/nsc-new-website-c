@@ -247,6 +247,13 @@
       "buttonLink": "areas/index.html"
     },
     {
+      "_type": "richText",
+      "kicker": "Heavy civil work by type",
+      "title": "What our heavy civil projects look like.",
+      "body": "- **Sewer separation:** for the University Endowment Lands we replaced the combined sewer on Western Crescent and Kingston Road with new sanitary and storm mains, 12 precast manholes and 7 catch basins, and reconnected 15 properties. [Kingston Road project](projects/kingston-road-sewer-separation.html) · [How sewer separation is built](sewer-separation-guide.html)\n- **Underground utilities for cities:** our first prime contract with the City of Surrey was utility work through a live neighbourhood, completed in 2020. [North Surrey Utility Improvements](projects/north-surrey-utility-improvements.html)\n- **Stormwater detention:** at Guildford Park Secondary in Surrey we built an underground detention tank from modular chambers, with flow control manholes. [Guildford Park project](projects/guildford-park-secondary.html) · [How a detention tank is installed](stormwater-detention-guide.html)\n- **Bulk excavation:** for building footprints at Agnes Supportive Housing in New Westminster, the UBC Digital Design Studio and George Greenaway Elementary in Surrey. [Excavation and earthworks](excavation-earthworks.html)\n- **Civil works at city facilities:** for the City of Vancouver at the Manitoba Yard fuel station, Fire Hall No. 12 in Kitsilano and the Portland Loos public washrooms. [Municipal work](municipal-contractor.html)\n- **School site works:** modular classroom sites, utilities, concrete and paving for school districts in Surrey, Delta, Richmond, New Westminster and Burnaby. [School site works](school-site-works.html) · [Modular classroom site work](modular-classroom-site-guide.html)",
+      "_key": "3ee83e573ce4"
+    },
+    {
       "_type": "projectsGrid",
       "_key": "b97f55b6e8f5",
       "kicker": "Projects",

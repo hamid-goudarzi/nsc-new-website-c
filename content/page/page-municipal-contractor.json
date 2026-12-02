@@ -86,6 +86,13 @@
       ]
     },
     {
+      "_type": "richText",
+      "kicker": "City of Vancouver facilities",
+      "title": "Civil works at working city sites.",
+      "body": "Not all municipal work is in the street. For the City of Vancouver we have delivered the civil scope at three working public facilities, as civil subcontractor to Scott Construction and Scott Special Projects:\n\n- **Manitoba Yard fuel station (completed 2022):** a lined excavation with graded bedding for the fuel tanks, a new trench drain and concrete pad, and an oil-water separator with new storm connections, at an active city works yard. [See the project](projects/manitoba-yard-fuel-station.html)\n- **Fire Hall No. 12, Kitsilano:** civil and earthwork support for the seismic upgrade, with service trenches along the brick fire hall wall, storm and sanitary piping with a new cleanout, and a concrete apron. [See the project](projects/fire-hall-12-kitsilano.html)\n- **Portland Loos public washrooms (completed 2023):** site preparation and servicing for a prefabricated public washroom, with service trenches across Coopers Park and Columbia Park and a new sanitary connection. [See the project](projects/portland-loos.html)\n\nOn streets, we hold prime contracts: the [Kingston Road sewer separation](projects/kingston-road-sewer-separation.html) for the University Endowment Lands and the [North Surrey utility improvements](projects/north-surrey-utility-improvements.html) for the City of Surrey. See also [how sewer separation is built](sewer-separation-guide.html).",
+      "_key": "00e227ac818a"
+    },
+    {
       "_type": "projectsGrid",
       "_key": "049ce1dd92cb",
       "kicker": "Projects",
