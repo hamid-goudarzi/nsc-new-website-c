@@ -15,10 +15,9 @@ let lenis=null;
 if(window.Lenis&&!reduced){lenis=new Lenis({lerp:.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const el=id==='#top'?document.body:$(id);if(!el)return;e.preventDefault();closeMenu();if(lenis)lenis.scrollTo(el,{offset:0,duration:1.4});else el.scrollIntoView({behavior:reduced?'auto':'smooth'})}));
 
-/* menu */
-const menu=$('#menu'),burger=$('#burger');
-function closeMenu(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.textContent='Menu'}
-burger.onclick=()=>{const o=!menu.classList.contains('open');menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.textContent=o?'Close':'Menu'};
+/* menu: the header itself is in src/components/Nav.astro */
+const closeMenu=()=>document.dispatchEvent(new Event('nsc:close'));
+document.addEventListener('nsc:menu',e=>{if(lenis)e.detail?lenis.stop():lenis.start()});
 
 /* split headings */
 $$('[data-split]').forEach(h=>{
@@ -56,11 +55,10 @@ $$('.job').forEach(j=>j.addEventListener('click',()=>{$('#tJob').checked=true;$(
 
 /* scroll-driven effects */
 const nav=$('#nav'),hero=$('#top'),hv=$('#heroVid'),zoom=$('#zoom'),zm=$('#zoomMedia'),zi=$('#zoomImg');
-const links=$$('.nav .lk'),secs=links.map(a=>{const h=a.getAttribute('href');return h.startsWith('#')?$(h):null});
 let lastY=0,hxp=-1;const hx=$('#hx');
 function frame(){
   const y=scrollY,vh=innerHeight;
-  nav.classList.toggle('hide',y>lastY&&y>vh*.8&&!menu.classList.contains('open'));lastY=y;
+  nav.classList.toggle('hide',y>lastY&&y>vh*.8&&!nav.classList.contains('open'));lastY=y;
   if(hx){const p=reduced?0:Math.min(1,Math.max(0,y/(hx.offsetHeight-vh)));if(p!==hxp){hxp=p;hx.style.setProperty('--p',p.toFixed(4));hx.classList.toggle('card',p>.5)}}else if(!reduced&&y<vh){hv.style.transform=`scale(1.04) translateY(${y*.25}px)`}
   // statement
   const r=stmt.getBoundingClientRect(),k=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.4)));const lit=Math.round(k*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',reduced||i<lit));
@@ -71,7 +69,6 @@ function frame(){
   // stack
   cards.forEach((c,i)=>{const nx=cards[i+1];if(!nx){c.style.transform='';c.style.filter='';return}const a=c.getBoundingClientRect(),b=nx.getBoundingClientRect();const over=Math.min(1,Math.max(0,1-(b.top-a.top)/a.height));c.style.transform=`scale(${1-over*.06})`;c.style.filter=`brightness(${1-over*.45})`});
   // active link
-  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<vh*.4)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur));
 }
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{frame();ticking=false})}},{passive:true});
 addEventListener('resize',frame);frame();

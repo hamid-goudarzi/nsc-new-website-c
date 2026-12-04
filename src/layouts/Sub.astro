@@ -47,7 +47,7 @@ const og = ogImage ? new URL(ogImage.replace(/^(\.\.\/)+/, ''), (settings.siteUr
 <Speculation />
 </head>
 <body class={bodyClass}>
-<Nav settings={settings} pre={pre} active={active} />
+<Nav settings={settings} pages={pages} pre={pre} active={active} />
 <slot />
 <Footer settings={settings} pages={pages} pre={pre} />
 <slot name="after" />

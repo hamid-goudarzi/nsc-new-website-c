@@ -2,6 +2,7 @@
 import { assetVer } from '../lib/util.mjs';
 import { fontCss } from '../lib/fonts.mjs';
 // Home page. Text, photos, featured projects, people and jobs come from the admin (content/home/home.json and collections).
+import Nav from '../components/Nav.astro';
 import Img from '../components/Img.astro';
 import Speculation from '../components/Speculation.astro';
 import Region from '../components/Region.astro';
@@ -64,13 +65,7 @@ const ogImg = h.featureImage ? new URL(imgUrl(h.featureImage), canonical + '/').
 </head>
 <body>
 <div class="intro" aria-hidden="true"><i class="it"></i><i class="ib"></i><div class="im"><img src="nsc-logo.jpg" alt="" width="96" height="96"><span></span><b>Built below. Trusted above.</b></div></div>
-<nav class="nav" id="nav" aria-label="Main">
-  <a class="logo" href="#top"><img src="nsc-logo.jpg" alt="NSC logo" width="96" height="96"><b>{s.companyName}</b></a>
-  {(s.nav || []).map(n => <a class="lk" href={n.link.replace(/^index\.html(?=#)/, '')}>{n.label}</a>)}
-  <a class="btn btn-blue" href="contact.html#bid">Request a bid <span class="ar">→</span></a>
-  <button class="burger" id="burger" type="button" aria-expanded="false">Menu</button>
-</nav>
-<div class="menu" id="menu">{(s.nav || []).map(n => <a href={n.link.replace(/^index\.html(?=#)/, '')}>{n.label}</a>)}<a href="contact.html">Contact</a><div class="menu-x"><a class="btn btn-blue" href="contact.html#bid">Request a bid <span class="ar">→</span></a><div class="menu-sub"><a href="careers.html">Careers</a><a href="markets.html">Markets</a><a href="tenders.html">Tenders</a><a href="areas/index.html">Areas we serve</a></div><div class="menu-ct"><a href={tel(s.phone)}>{s.phone}</a><a href={`mailto:${s.email}`}>{s.email}</a></div></div></div>
+<Nav settings={s} pages={c.pages} home />
 
 <div class="hx" id="hx"><div class="hx-pin">
 <div class="hx-col" aria-hidden="true">{collage.map((im, i) => <figure class={`c${i}`}><Img image={im} sizes="(max-width:760px) 42vw, 20vw" alt="" /></figure>)}</div>
