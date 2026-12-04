@@ -340,3 +340,10 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 - Heavy Civil Contractor: new "Heavy civil work by type" section linking real projects and the three guides. Municipal Contractor: new "City of Vancouver facilities" section (Manitoba Yard, Fire Hall 12, Portland Loos) plus the prime street contracts. Excavation & Earthworks: new "Bulk excavation" section (Guildford Park, Agnes, UBC, George Greenaway). Facts only from the project records.
 - Checks: build check (60 pages); the three pages at 1440/390: no sideways scroll, no broken images, axe 0 violations.
 - Next: re-check these positions in Search Console in 4-6 weeks.
+
+## Dec 4, 2026 — "Where we work" map (branch region-map, NOT live, waiting for Hamid's review)
+- The abstract city sketch and long text list (home, areas index, about) are replaced by a real map of the Lower Mainland with one pin per city. Choosing a city shows its projects with photos. Orange pin = work underway. Built from the projects' city field, so it follows the admin; a city without a position in `GEO` (`src/components/Region.astro`) appears as a button at the map's edge.
+- Map drawing: `scripts/region-map.py` writes `public/assets/lower-mainland.svg` from OpenStreetMap data (credit line under the map). Every project and city-page link is still in the HTML.
+- Home section height: 1838 -> 1335 px at 1440, 2166 -> 1425 px at 390.
+- Checks: build check (60 pages); axe 0 violations on all pages at 1440 and 390; no sideways scroll at 1440/900/390/360; keyboard arrows work. Phone loading measured 12 times each against master: no difference (first paint about 1.5 s, hero text about 2.9 s in both).
+- Idea: the hero paragraph's fade-in is what makes the home page's largest text count late on phones (Lighthouse swings between 1.0 s and 3.3 s). Showing it at once would fix that.

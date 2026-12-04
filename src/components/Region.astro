@@ -1,28 +1,99 @@
 ---
-// "Where we work" map and project list, built from the projects' city field.
+// "Where we work": a real map of the Lower Mainland with one pin per city. Choosing a city shows that city's projects,
+// stacked like ground layers. Built from the projects' city field, so it follows the admin.
+import Img from './Img.astro';
 import { areaName, areaSlug } from '../lib/areas.mjs';
+import { assetVer, tagOf, projUrl } from '../lib/util.mjs';
 const { projects, pre = '' } = Astro.props;
-// Map positions for Lower Mainland cities (x, y, label x, label y, label anchor).
-const PINS = {
-  'Vancouver (UEL)': [70.3, 140.7, 60.3, 122.7, 'start'], 'Vancouver': [132.4, 149.9, 146.4, 154.9, 'start'],
-  'Richmond': [136.6, 296.7, 124.6, 326.7, 'start'], 'Delta': [190.3, 416, 176.3, 421, 'end'],
-  'Burnaby': [264.8, 174.4, 278.8, 179.4, 'start'], 'New Westminster': [322.8, 235.5, 336.8, 240.5, 'start'],
-  'Surrey': [413.8, 263.1, 427.8, 268.1, 'start'], 'Coquitlam': [422.1, 116.2, 436.1, 121.2, 'start'],
-  'Chilliwack': [1117.2, 308.9, 1103.2, 313.9, 'end'],
-  'North Vancouver': [183, 74, 197, 79, 'start'], 'West Vancouver': [110, 61, 96, 56, 'end'],
-  'Port Moody': [386, 125, 372, 112, 'end'], 'Port Coquitlam': [470, 150, 484, 155, 'start'],
-  'Pitt Meadows': [509, 217, 523, 212, 'start'], 'Maple Ridge': [584, 219, 598, 224, 'start'],
-  'Langley': [545, 400, 531, 405, 'end'], 'White Rock': [432, 500, 446, 505, 'start'],
-  'Abbotsford': [842, 466, 856, 471, 'start'], 'Mission': [831, 345, 845, 350, 'start'], 'Tsawwassen': [180, 500, 166, 505, 'end'],
+// Map bounds; must match scripts/region-map.py, which draws lower-mainland.svg.
+const BOX = { w: -123.32, s: 49, e: -122.54, n: 49.36 };
+// City: [longitude, latitude, label side: l left, b below; ml and mt are left and above on phones only]. Cities outside the map, or not listed here, are offered at its right edge.
+const GEO = {
+  'Vancouver (UEL)': [-123.235, 49.268, 'b'], 'Vancouver': [-123.115, 49.246, 'mt'], 'Burnaby': [-122.985, 49.247, 'mt'], 'Richmond': [-123.125, 49.158],
+  'New Westminster': [-122.918, 49.211, 'ml'], 'Coquitlam': [-122.8, 49.272, 'l'], 'Surrey': [-122.825, 49.172, 'ml'], 'Delta': [-123.06, 49.09],
+  'North Vancouver': [-123.07, 49.325], 'West Vancouver': [-123.17, 49.335], 'Port Moody': [-122.86, 49.285, 'l'], 'Port Coquitlam': [-122.765, 49.245],
+  'Pitt Meadows': [-122.69, 49.225], 'Maple Ridge': [-122.6, 49.219, 'l'], 'Langley': [-122.655, 49.1, 'l'], 'White Rock': [-122.8, 49.025], 'Tsawwassen': [-123.085, 49.02],
 };
-const HEAD = '<defs><linearGradient id="rv" x1="0" x2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity=".9"/><stop offset="1" stop-color="#7aa6ff" stop-opacity=".35"/></linearGradient></defs><g class="grid"><line x1="0" y1="0" x2="0" y2="520"/><line x1="60" y1="0" x2="60" y2="520"/><line x1="120" y1="0" x2="120" y2="520"/><line x1="180" y1="0" x2="180" y2="520"/><line x1="240" y1="0" x2="240" y2="520"/><line x1="300" y1="0" x2="300" y2="520"/><line x1="360" y1="0" x2="360" y2="520"/><line x1="420" y1="0" x2="420" y2="520"/><line x1="480" y1="0" x2="480" y2="520"/><line x1="540" y1="0" x2="540" y2="520"/><line x1="600" y1="0" x2="600" y2="520"/><line x1="660" y1="0" x2="660" y2="520"/><line x1="720" y1="0" x2="720" y2="520"/><line x1="780" y1="0" x2="780" y2="520"/><line x1="840" y1="0" x2="840" y2="520"/><line x1="900" y1="0" x2="900" y2="520"/><line x1="960" y1="0" x2="960" y2="520"/><line x1="1020" y1="0" x2="1020" y2="520"/><line x1="1080" y1="0" x2="1080" y2="520"/><line x1="1140" y1="0" x2="1140" y2="520"/><line x1="1200" y1="0" x2="1200" y2="520"/><line x1="0" y1="0" x2="1200" y2="0"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="120" x2="1200" y2="120"/><line x1="0" y1="180" x2="1200" y2="180"/><line x1="0" y1="240" x2="1200" y2="240"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="360" x2="1200" y2="360"/><line x1="0" y1="420" x2="1200" y2="420"/><line x1="0" y1="480" x2="1200" y2="480"/></g><path class="coast" d="M24.8 0.0 L33.1 45.9 L41.4 91.8 L33.1 130.0 L41.4 152.9 L49.7 198.8 L74.5 244.7 L82.8 305.9 L74.5 367.1 L99.3 428.2 L165.5 489.4 L182.1 520.0"/><path class="coast" d="M124.1 76.5 L165.5 99.4 L223.4 107.1 L289.7 99.4 L355.9 91.8"/><path class="river" d="M82.8 374.7 L165.5 351.8 L231.7 298.2 L322.8 244.7 L389.0 221.8 L480.0 244.7 L595.9 290.6 L728.3 328.8 L827.6 351.8 L976.6 321.2 L1117.2 260.0 L1191.7 214.1"/><text class="rlabel" x="662.1" y="359.4">FRASER RIVER</text>';
-const TAIL = '<g class="hq"><rect x="154.4" y="289.7" width="14" height="14" rx="3" transform="rotate(45 161.4 296.7)"/></g><g class="hq"><rect x="572.3" y="416.6" width="14" height="14" rx="3" transform="rotate(45 579.3 423.6)"/><text x="595.3" y="428.6">Langley yard</text></g>';
-const order = Object.keys(PINS);
+const at = ([lon, lat]) => `left:${((lon - BOX.w) / (BOX.e - BOX.w) * 100).toFixed(2)}%;top:${((BOX.n - lat) / (BOX.n - BOX.s) * 100).toFixed(2)}%`;
+const order = Object.keys(GEO);
 const cities = [...new Set(projects.map(p => p.city).filter(Boolean))]
-  .sort((a, b) => (order.indexOf(a) + 1 || 999) - (order.indexOf(b) + 1 || 999) || a.localeCompare(b));
-const by = c => projects.filter(p => p.city === c);
-const pins = cities.filter(c => PINS[c]).map(c => ({ c, live: by(c).some(p => p.live), xy: PINS[c] }));
-const label = 'Map of the Lower Mainland showing where NSC has built: ' + cities.join(', ');
+  .sort((a, b) => (order.indexOf(a) + 1 || 999) - (order.indexOf(b) + 1 || 999) || a.localeCompare(b))
+  .map(c => { const ps = projects.filter(p => p.city === c); return { c, ps, live: ps.some(p => p.live), id: 'km-' + areaSlug(c), name: c === 'Vancouver (UEL)' ? 'UEL' : c, full: c === 'Vancouver (UEL)' ? 'University Endowment Lands' : c }; });
+// Opens on the city with work underway and the most projects.
+const first = [...cities].sort((a, b) => b.live - a.live || b.ps.length - a.ps.length)[0];
+const on = cities.filter(x => GEO[x.c]), off = cities.filter(x => !GEO[x.c]);
+const tab = x => ({ type: 'button', role: 'tab', id: x.id + '-t', 'aria-controls': x.id, 'aria-selected': x === first ? 'true' : 'false', tabindex: x === first ? 0 : -1 });
 ---
-<div class="rmap-w rv"><svg class="rmap" viewBox="0 0 1200 520" role="img" aria-label={label}><Fragment set:html={HEAD} />{pins.map(p => <g class={`pin${p.live ? ' live' : ''}`}><circle class="halo" cx={p.xy[0]} cy={p.xy[1]} r="18"/><circle class="dot" cx={p.xy[0]} cy={p.xy[1]} r="6"/><text x={p.xy[2]} y={p.xy[3]} text-anchor={p.xy[4]}>{p.c}</text></g>)}<Fragment set:html={TAIL} /></svg><div class="rkey mono"><span><i class="k1"></i>Project</span><span><i class="k2"></i>Underway now</span><span><i class="k3"></i>Head office and yard</span></div></div>
-<div class="rcols">{cities.map(c => <div class="rc"><h3><a href={`${pre}areas/${areaSlug(areaName(c))}.html`}>{c}</a></h3>{by(c).map(p => <a href={`${pre}projects/${p.slug.current}.html`}>{p.live && <i></i>}{p.shortName || p.name}</a>)}</div>)}</div>
+<style is:inline>
+.km{display:grid;grid-template-columns:minmax(0,1fr) 400px;margin-top:44px;border-radius:var(--r,28px);overflow:hidden;background:#0f141d;border:1px solid var(--line)}
+.km-map{position:relative;height:636px;overflow:hidden;background:#003ea5;container-type:size}
+.km-in{position:absolute;left:0;top:50%;transform:translateY(-50%);width:max(100cqw,141.65cqh);aspect-ratio:1000/706}
+.km-in>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
+.km-pin{position:absolute;display:flex;align-items:center;width:32px;height:32px;margin:-16px 0 0 -16px;padding:0;border:0;background:none;color:#fff;font:600 15px/1 var(--body);cursor:pointer}
+.km-pin i{flex:none;width:14px;height:14px;margin:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #003ea5;transition:box-shadow .3s var(--ease),background .3s}
+.km-pin.live i{background:var(--orange)}
+.km-pin span{flex:none;padding:7px 10px;border-radius:8px;white-space:nowrap;text-shadow:0 1px 3px #06080c;transition:background .3s,color .3s}
+.km-pin.l{flex-direction:row-reverse}
+.km-pin.b span{position:absolute;top:30px;left:50%;transform:translateX(-50%)}
+.km-pin:hover i{box-shadow:0 0 0 7px var(--glow)}
+.km-pin[aria-selected=true]{z-index:2}
+.km-pin[aria-selected=true] i{box-shadow:0 0 0 5px var(--glow),0 0 0 8px #fff}
+.km-pin[aria-selected=true] span{background:#fff;color:#06080c;text-shadow:none}
+.km-off{position:absolute;right:18px;bottom:18px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.km-off .km-pin{position:static;width:auto;height:36px;margin:0}
+.km-off .km-pin span{border:1px solid var(--line-2)}
+.km-off .km-pin:not([aria-selected=true]) span{background:rgba(6,8,12,.75)}
+.km-off b{margin-left:4px}
+.km-hq{position:absolute;display:flex;align-items:center;gap:10px;font:500 13px/1 var(--body);color:#cfd8e8;white-space:nowrap;transform:translate(-6px,-50%)}
+.km-hq::before,.km-key .k3{content:"";width:11px;height:11px;background:#fff;transform:rotate(45deg);flex:none}
+.km-key{position:absolute;left:20px;bottom:18px;display:grid;gap:8px;font-size:13px;line-height:1.3;color:#fff}
+.km-key span{display:flex;align-items:center;gap:10px}
+.km-key i{width:11px;height:11px;border-radius:50%;background:var(--orange);flex:none}.km-key .k3{border-radius:0}
+.km-src{margin-top:10px;font-size:12px;color:var(--muted)}.km-src a{color:inherit}
+.km-p{display:flex;flex-direction:column;height:636px}.km-p[hidden]{display:none}
+.km-p header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:22px 24px 18px}
+.km-p h3{font-size:1.35rem;line-height:1.15}
+.km-p header a{font-size:14px;color:#b9c8e6;text-underline-offset:3px;padding:4px 0}
+.km-l{flex:1;min-height:0;display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+.km-l li{flex:1 1 0;min-height:0;display:flex;transition:flex-grow .5s var(--ease)}
+.km-l a{position:relative;flex:1;display:flex;align-items:flex-end;overflow:hidden;color:#fff;text-decoration:none;background:#0b0f16}
+.km-l img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.km-l a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,8,12,.9),rgba(6,8,12,.62) 64px,rgba(6,8,12,0) 130px)}
+.km-l.many a::after{background:linear-gradient(90deg,rgba(6,8,12,.9) 20%,rgba(6,8,12,.66) 60%,rgba(6,8,12,0))}
+.km-l .dw{background:#0a1730}.km-l .dw img{filter:invert(1) hue-rotate(185deg) saturate(1.6);mix-blend-mode:screen;opacity:.9}
+.km-l div{position:relative;z-index:1;padding:10px 24px 12px;line-height:1.3}
+.km-l b{display:block;font-size:15.5px;font-weight:700}
+.km-l small{display:block;font-size:13.5px;color:#dbe2ee}
+.km-l .un{color:#ffb08f}
+.km-l.many div{padding-block:8px}.km-l.many small{font-size:12.5px}
+.km-l a:focus-visible{outline-offset:-4px}
+@media (hover:hover){.km-l li:hover{flex-grow:1.7}.km-l a:hover b{text-decoration:underline;text-underline-offset:3px}}
+@media (max-width:1100px){.km{grid-template-columns:1fr}.km-map{height:auto;aspect-ratio:1000/706}.km-p{height:560px}}
+@media (max-width:700px){.km-map{aspect-ratio:1/1.04}.km-in{width:147cqw;left:-8.4cqw}.km-pin{font-size:12.5px}.km-pin span{padding:5px 6px}.km-hq,.km-key span+span{display:none}
+.km-pin.ml{flex-direction:row-reverse}.km-pin.mt span{position:absolute;bottom:27px;left:50%;transform:translateX(-50%)}.km-off{right:10px;bottom:10px}.km-key{left:14px;bottom:14px;font-size:12px}.km-p header{padding:18px 18px 14px}.km-l div{padding-inline:18px}}
+@media (prefers-reduced-motion:no-preference){.km.go .km-l a{animation:kmin .5s var(--ease) both;animation-delay:calc(var(--i)*35ms)}@keyframes kmin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}
+</style>
+<noscript><style is:inline>.km-p[hidden]{display:flex}</style></noscript>
+<div class="km" id="km">
+  <div class="km-map">
+    <div role="tablist" aria-label="Choose a city to see NSC projects there">
+      <div class="km-in"><img src={`${pre}${assetVer('lower-mainland.svg')}`} alt="" width="1000" height="706" loading="lazy" decoding="async">
+        {on.map(x => <button {...tab(x)} class={`km-pin ${GEO[x.c][2] || ''}${x.live ? ' live' : ''}`} style={at(GEO[x.c])} aria-label={x.name !== x.full ? `${x.full} (UEL)` : undefined}><i></i><span>{x.name}</span></button>)}
+        <span class="km-hq" style={at([-122.6, 49.09])} aria-hidden="true">Yard</span>
+        <span class="km-hq" style={at([-123.155, 49.172])} aria-hidden="true"></span>
+      </div>
+      {off.length > 0 && <div class="km-off">{off.map(x => <button {...tab(x)} class={`km-pin${x.live ? ' live' : ''}`}><span>{x.name} <b aria-hidden="true">→</b></span></button>)}</div>}
+    </div>
+    <div class="km-key"><span><i></i>Work underway</span><span><i class="k3"></i>Head office and yard</span></div>
+  </div>
+  <div>
+    {cities.map(x => <section class="km-p" id={x.id} role="tabpanel" aria-labelledby={x.id + '-t'} hidden={x !== first}>
+      <header><h3>{x.full}</h3><a href={`${pre}areas/${areaSlug(areaName(x.c))}.html`}>Our work in {areaName(x.c)}</a></header>
+      <ul class={`km-l${x.ps.length > 5 ? ' many' : ''}`}>{x.ps.map((p, i) => <li style={`--i:${i}`}><a class={tagOf(p.heroImage) === 'Drawing' ? 'dw' : undefined} href={projUrl(p, pre)}><Img image={p.heroImage && { ...p.heroImage, logo: undefined }} pre={pre} sizes="(max-width:1100px) 100vw, 420px" alt="" /><div><b>{p.shortName || p.name}</b><small>{p.type}{tagOf(p.heroImage) && ` (${tagOf(p.heroImage).toLowerCase()})`}{p.live && <span class="un">, underway</span>}</small></div></a></li>)}</ul>
+    </section>)}
+  </div>
+</div>
+<p class="km-src">Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> contributors</p>
+<script is:inline>(()=>{const k=document.getElementById('km'),t=[...k.querySelectorAll('[role=tab]')];
+const pick=b=>{t.forEach(x=>{const s=x===b;x.setAttribute('aria-selected',s);x.tabIndex=s?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!s});k.classList.add('go')};
+t.forEach((b,i)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const n=t[(i+d+t.length)%t.length];n.focus();pick(n)})})})()</script>
