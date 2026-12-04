@@ -365,7 +365,7 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 - Google profile photos ARE public (the photo manager shows only the logo). `brighouse-chamber` and `tomsett-pipe-crew`, on the Dec 1 safety-removal list, are among them: waiting for Hamid's OK to remove. Bing Maps shows postal code V7C 4V4; should be V7C 4R9.
 - Checks: build check (60 pages); six changed pages at 1440/390: no sideways scroll, axe 0 violations.
 
-## Dec 4, 2026 — one header for every page (branch header-menu, NOT live, waiting for Hamid's review)
+## Dec 4, 2026 — one header for every page (published Dec 4 after Hamid's review)
 - The home page and the other pages had two different headers and two different phone menus. Both now use `src/components/Nav.astro` (styles and script inside it). Top links still come from the admin.
 - New Services panel: road, excavation, water, storm and sewer pages as layers of a street, the other service pages by type of work. It follows the service pages, so each is now linked from every page.
 - Desktop: phone number in the bar. Phone and tablet: full menu with Call and Request a bid always visible.
