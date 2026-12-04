@@ -371,3 +371,6 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 - Desktop: phone number in the bar. Phone and tablet: full menu with Call and Request a bid always visible.
 - Keyboard: Enter opens, Tab moves in, Escape closes and returns focus. The page behind does not scroll while the menu is open.
 - Checks: build check (60 pages); axe 0 violations at 1440 and 390, also with the menus open; no sideways scroll or cut-off text at 1440/768/390/360.
+
+## Dec 4, 2026 — company history date corrected (Hamid)
+- Neil Smith passed in 2025, not 2022. Corrected on About (story, timeline, FAQ), the home page (story, timeline) and Dennis Frederickson's bio, including the year Dennis took the lead.
