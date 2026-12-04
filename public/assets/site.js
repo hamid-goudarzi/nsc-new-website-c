@@ -23,7 +23,7 @@ if(lb){
 const cs=[...document.querySelectorAll('.pchips a')];
 if(cs.length){
   const gs=cs.map(a=>document.querySelector(a.getAttribute('href')));
-  const on=()=>{let k=-1;gs.forEach((g,i)=>{if(g&&g.getBoundingClientRect().top<innerHeight*.35)k=i});cs.forEach((a,i)=>a.classList.toggle('on',i===k))};
+  let cur=-2;const on=()=>{let k=-1;gs.forEach((g,i)=>{if(g&&g.getBoundingClientRect().top<innerHeight*.35)k=i});if(k===cur)return;cur=k;cs.forEach((a,i)=>a.classList.toggle('on',i===k));if(k>=0){const n=cs[k].parentElement;n.scrollTo({left:cs[k].offsetLeft-n.offsetLeft-12,behavior:'smooth'})}};
   addEventListener('scroll',on,{passive:true});on();
 }
 })();

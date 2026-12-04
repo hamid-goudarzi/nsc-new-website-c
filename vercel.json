@@ -536,6 +536,16 @@
       "permanent": true
     },
     {
+      "source": "/projects.html",
+      "destination": "/projects/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/areas.html",
+      "destination": "/areas/index.html",
+      "permanent": true
+    },
+    {
       "source": "/projects",
       "destination": "/projects/index.html",
       "permanent": true

@@ -16,7 +16,7 @@ const work = ['Underground utilities', 'Excavation and earthworks', 'Site servic
       {b.kicker && <p class="mono kick">{b.kicker}</p>}
       <h2 class="h2">{b.title || 'Request a bid.'}</h2>
       <p>{b.intro || 'Tell us about the project and we will reply within one business day. Only your name and email are required.'}</p>
-      <p class="bid-alt">Prefer to call or email? <a href={tel(s.phone)}>{s.phone}</a> · <a href={`mailto:${s.email}`}>{s.email}</a></p>
+      <p class="bid-alt">Prefer to call or email? <a href={tel(s.phone)}>{s.phone}</a> or <a href={`mailto:${s.email}`}>{s.email}</a></p>
     </div>
     <form class="bid" data-bid data-key={s.formKey || ''} data-to={s.email} novalidate>
       <fieldset class="bid-s">

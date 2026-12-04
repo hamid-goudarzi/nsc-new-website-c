@@ -347,3 +347,11 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 - Home section height: 1838 -> 1335 px at 1440, 2166 -> 1425 px at 390.
 - Checks: build check (60 pages); axe 0 violations on all pages at 1440 and 390; no sideways scroll at 1440/900/390/360; keyboard arrows work. Phone loading measured 12 times each against master: no difference (first paint about 1.5 s, hero text about 2.9 s in both). Lighthouse mobile is unstable on the home page with or without the map: it lands on either about 97-100 or about 91. Master landed high in 5 of 9 local runs, the map version in 1 of 10, so PageSpeed may show about 91 more often after this goes live; no part of the map was found to cause it.
 - Idea: the hero paragraph's fade-in is what makes the home page's largest text count late on phones (Lighthouse swings between 1.0 s and 3.3 s). Showing it at once would fix that.
+
+## Dec 4, 2026 — phone and tablet polish (by hand, Hamid's request)
+- Reviewed the live site at 1440 and 390 and scanned all 60 pages at 1440/768/390/360 for cut-off text.
+- Fixed: project photo galleries left gaps and had tiny tap targets before photos loaded (all project pages); "Lower Mainland" cut off on Projects (phone and tablet); company name cut off in the header and the Civil Subcontractor headline cut off at 360 px; the Projects and Markets filter bar now follows the section you are in and stops at the end of the list instead of covering the footer; empty box in the home timeline; phone number no longer splits over two lines; NSC badge no longer sits under the Guildford button on phones.
+- Home page line with a project count reworded to "Projects across the Lower Mainland" (no project totals rule).
+- New redirects: /projects.html and /areas.html (were 404).
+- Checks: build check (60 pages); axe 0 violations at 1440 and 390; no sideways scroll.
+- Waiting on facts from Hamid: bonding, insurance and WorkSafeBC details, which owners and general contractors ask for when they prequalify a contractor.

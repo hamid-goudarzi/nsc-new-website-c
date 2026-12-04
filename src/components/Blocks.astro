@@ -80,7 +80,7 @@ const pickProjects = b => (b.projects?.length ? b.projects : projects.filter(p =
       <div class="off rv"><p class="mono kick">Reach us</p><h3><a href={tel(s.phone)}>{s.phone}</a><br><a href={`mailto:${s.email}`}>{s.email}</a></h3>{s.safetyEmail && <span>Safety: <a href={`mailto:${s.safetyEmail}`}>{s.safetyEmail}</a></span>}</div>
     </div></div></section>);
   if (t === 'marketsList') return (
-    <Fragment>
+    <div>
     <div class="pchips"><div class="wrap"><nav aria-label="Markets">{markets.map(m => <a href={`#${m.anchor}`}>{m.title}</a>)}</nav></div></div>
     {markets.map((m, i) => (
       <section class={`mrow${i % 2 ? ' rev' : ''}`} id={m.anchor}><div class="wrap mr-g">
@@ -91,7 +91,7 @@ const pickProjects = b => (b.projects?.length ? b.projects : projects.filter(p =
           <div><h3 class="mono">Owners and partners</h3><ul class="cl">{(m.owners || []).map(x => <li>{x}</li>)}</ul></div></div>
           {m.projects?.length > 0 && <Fragment><h3 class="mono" style="margin-top:26px">Projects</h3><div class="plinks">{m.projects.map(p => <a href={`${pre}projects/${p.slug.current}.html`}>{p.live && <i></i>}{p.shortName || p.name}<b>↗</b></a>)}</div></Fragment>}</div>
       </div></section>))}
-    </Fragment>);
+    </div>);
   if (t === 'faq') return (
     <section {...sec(b, ' faq')}><div class="wrap"><div class="rg-h"><div>{b.kicker && <p class="mono kick">{b.kicker}</p>}<h2 class="h2">{b.title}</h2></div>{b.intro && <p class="rv" set:html={linkify(b.intro)} />}</div>
       <div class="faq-l">{(b.items || []).filter(it => it.q).map((it, i) => <details class="faq-i rv" open={i === 0 || undefined}><summary><h3>{it.q}</h3><span aria-hidden="true">+</span></summary><div class="prose" set:html={md(it.a)} /></details>)}</div>
