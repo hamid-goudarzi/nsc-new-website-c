@@ -341,7 +341,7 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 - Checks: build check (60 pages); the three pages at 1440/390: no sideways scroll, no broken images, axe 0 violations.
 - Next: re-check these positions in Search Console in 4-6 weeks.
 
-## Dec 4, 2026 — "Where we work" map (branch region-map, NOT live, waiting for Hamid's review)
+## Dec 4, 2026 — "Where we work" map (published Dec 4 after Hamid's review)
 - The abstract city sketch and long text list (home, areas index, about) are replaced by a real map of the Lower Mainland with one pin per city. Choosing a city shows its projects with photos. Orange pin = work underway. Built from the projects' city field, so it follows the admin; a city without a position in `GEO` (`src/components/Region.astro`) appears as a button at the map's edge.
 - Map drawing: `scripts/region-map.py` writes `public/assets/lower-mainland.svg` from OpenStreetMap data (credit line under the map). Every project and city-page link is still in the HTML.
 - Home section height: 1838 -> 1335 px at 1440, 2166 -> 1425 px at 390.
