@@ -373,4 +373,4 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 - Checks: build check (60 pages); axe 0 violations at 1440 and 390, also with the menus open; no sideways scroll or cut-off text at 1440/768/390/360.
 
 ## Dec 4, 2026 — company history date corrected (Hamid)
-- Neil Smith passed in 2025, not 2022. Corrected on About (story, timeline, FAQ), the home page (story, timeline) and Dennis Frederickson's bio, including the year Dennis took the lead.
+- Neil Smith passed away in 2025, and Dennis Frederickson has led the company since 2021 (the site said 2022 for both). Corrected on About (story, timeline, FAQ), the home page (story, timeline) and Dennis's bio.

@@ -24,7 +24,7 @@
     {
       "kicker": "Our story",
       "title": "Built on 35+ years in the field.",
-      "text": "Neil Smith and Dennis Frederickson built Neil Smith Construction together. Neil brought decades of experience in excavation, heavy civil and agricultural work, from small backfill jobs to major highway projects with crews of fifty or more. Dennis brought decades of experience in residential and commercial construction and project management.\n\nAfter Neil’s passing in 2025, Dennis took over leadership of the company and has guided it through steady growth: from utility upgrades and bulk excavation to school district programs, municipal sewer separation and specialized public facilities.\n\nToday the company carries the standards it was founded on: quality work, delivered safely, on time and on budget.",
+      "text": "Neil Smith and Dennis Frederickson built Neil Smith Construction together. Neil brought decades of experience in excavation, heavy civil and agricultural work, from small backfill jobs to major highway projects with crews of fifty or more. Dennis brought decades of experience in residential and commercial construction and project management.\n\nDennis took over leadership of the company in 2021 and has guided it through steady growth: from utility upgrades and bulk excavation to school district programs, municipal sewer separation and specialized public facilities. Neil passed away in 2025.\n\nToday the company carries the standards it was founded on: quality work, delivered safely, on time and on budget.",
       "timeline": [
         {
           "when": "2020",
@@ -32,7 +32,7 @@
           "_key": "6e9136b47769"
         },
         {
-          "when": "2025",
+          "when": "2021",
           "what": "Dennis Frederickson takes the lead",
           "_key": "639f58704a0e"
         },
@@ -169,7 +169,7 @@
         {
           "_key": "6611e0aaa17f",
           "q": "How much experience does the company have?",
-          "a": "Neil Smith Construction is built on more than 35 years of excavation and heavy civil experience. Neil Smith and Dennis Frederickson built the company together, and Dennis has led it since 2025."
+          "a": "Neil Smith Construction is built on more than 35 years of excavation and heavy civil experience. Neil Smith and Dennis Frederickson built the company together, and Dennis has led it since 2021."
         },
         {
           "_key": "49a66d806446",
