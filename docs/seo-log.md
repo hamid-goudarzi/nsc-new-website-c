@@ -355,3 +355,12 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 - New redirects: /projects.html and /areas.html (were 404).
 - Checks: build check (60 pages); axe 0 violations at 1440 and 390; no sideways scroll.
 - Waiting on facts from Hamid: bonding, insurance and WorkSafeBC details, which owners and general contractors ask for when they prequalify a contractor.
+
+## Dec 4, 2026 — visibility check and fact corrections (by hand, branch `seo-dec4`)
+- Corrected facts published Nov 30. UBC Digital Design Studio: removed "connections to the existing building" and "sanitary service tie-in" (NSC's contract excludes pipe supply and tie-ins); now lists the contract scope, and "site servicing" became "utility trenching". Chilliwack Mall: removed site servicing and service connections from the scope; now lists footings, slab base, mechanical trenches and soil disposal.
+- Florin: off-site scope checked against the engineer's 2023-2025 field reviews and confirmed; added Rochester Ave, Guilby St and the stormwater retention trenches.
+- Reworded two guide answers and the Portland Loos line so they say only what the project records show.
+- Sitemap: pages and projects changed since Nov 27 now carry their own date (`_updatedAt` in the JSON). Admin saves don't write this field, so update it when editing content by hand.
+- Google: 56 indexed in the Nov 29 report, 0 "crawled, not indexed"; the three Nov 30 guides are also indexed (checked one by one). Last 28 days 32 clicks, 1.16K appearances, avg position 26 (Nov 24: 22, 731, 28.2). Bing: 37 indexed (was 33).
+- Google profile photos ARE public (the photo manager shows only the logo). `brighouse-chamber` and `tomsett-pipe-crew`, on the Dec 1 safety-removal list, are among them: waiting for Hamid's OK to remove. Bing Maps shows postal code V7C 4V4; should be V7C 4R9.
+- Checks: build check (60 pages); six changed pages at 1440/390: no sideways scroll, axe 0 violations.

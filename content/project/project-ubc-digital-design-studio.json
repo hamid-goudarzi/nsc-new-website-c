@@ -7,7 +7,7 @@
     "_type": "slug",
     "current": "ubc-digital-design-studio"
   },
-  "type": "Earthworks and site services",
+  "type": "Earthworks and civil works",
   "city": "Vancouver",
   "sector": "Schools",
   "group": "schools",
@@ -46,13 +46,14 @@
       "_key": "06a76923129b"
     }
   ],
-  "lede": "Earthworks and site services for the Applied Science Digital Design Studio on the UBC campus.",
-  "body": "Working for Kinetic Construction, we delivered the excavation and site servicing for the new studio building on an active campus.\n\nThe work included bulk excavation, a trench shoring box beside the building, a precast chamber with electrical ducts, manhole riser sections and prepared subgrade.\n\nThe studio sits at 2360 East Mall on the UBC Vancouver campus. Our civil work also covered the service connections to the existing building next door and a cleanout at the sanitary service tie-in, and was built in 2024 under Kinetic's contract with UBC Facilities.",
+  "lede": "Excavation, earthworks and utility trenching for the Applied Science Digital Design Studio on the UBC campus.",
+  "body": "Working for Kinetic Construction, we delivered the excavation, earthworks and utility trenching for the new studio building on an active campus.\n\nThe work included bulk excavation, a trench shoring box beside the building, a precast chamber with electrical ducts, and prepared subgrade.\n\nThe studio sits at 2360 East Mall on the UBC Vancouver campus. Our contract covered stripping and grading the site, footing excavation and backfill, the gravel base for the floor slab, trenching and backfill for storm and sanitary pipes and for an electrical line, and the base for a generator pad. The work was completed in 2024.",
   "scope": [
     "Excavation and earthworks",
-    "Site servicing",
-    "Connections to the existing building",
-    "Sanitary service tie-in"
+    "Slab base preparation",
+    "Footing excavation and backfill",
+    "Trenching and backfill for storm, sanitary and electrical lines",
+    "Generator pad base"
   ],
   "facts": [],
   "timeline": [],
@@ -76,7 +77,8 @@
       "_key": "935a33bc885b"
     }
   ],
-  "homeService": "Earthworks & site services",
+  "homeService": "Earthworks & civil works",
   "homeClient": "Kinetic Construction",
-  "homePrime": "Kinetic Construction"
+  "homePrime": "Kinetic Construction",
+  "_updatedAt": "2026-12-04T12:00:00Z"
 }

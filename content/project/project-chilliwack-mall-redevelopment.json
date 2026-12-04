@@ -18,7 +18,7 @@
   "heroImage": {
     "_type": "image",
     "local": "chilliwack-site-plan",
-    "alt": "Building C site plan showing new storm and sanitary service connections, Chilliwack Mall",
+    "alt": "Building C site plan, Chilliwack Mall",
     "tag": "drawing"
   },
   "details": [
@@ -44,16 +44,18 @@
     }
   ],
   "lede": "Civil works for the redevelopment of Chilliwack Mall.",
-  "body": "Delivered for SmartCentres with Wright Construction as construction manager, and completed in 2021.\n\nThe contract covered two new buildings at the mall, Building C and Building E: the civil and site servicing work for each building, plus the mechanical trenches. The Building C site plan for the job shows new storm and sanitary service connections.",
+  "body": "Delivered for SmartCentres with Wright Construction as construction manager, and completed in 2021.\n\nOur scope covered two new buildings at the mall, Building C and Building E: footing excavation and backfill, the gravel base and vapour barrier under the floor slabs, soil disposal, and trenching and backfill for the mechanical pipes below the slab.",
   "scope": [
-    "Civil and site servicing for Building C and Building E",
+    "Footing excavation and backfill",
+    "Slab base preparation",
     "Mechanical trenches",
-    "Storm and sanitary service connections"
+    "Soil disposal"
   ],
   "facts": [],
   "timeline": [],
   "gallery": [],
   "homeService": "Civil work",
   "homeClient": "SmartCentres",
-  "homePrime": "Wright Construction"
+  "homePrime": "Wright Construction",
+  "_updatedAt": "2026-12-04T12:00:00Z"
 }

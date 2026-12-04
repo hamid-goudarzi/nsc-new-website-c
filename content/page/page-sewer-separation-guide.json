@@ -118,7 +118,7 @@
         {
           "_key": "a94a610be85c",
           "q": "Do homes lose their sewer connection during the work?",
-          "a": "Not on our jobs. On Kingston Road new services were installed first and each property was transferred only after the new mains were tested, so every home stayed connected."
+          "a": "It can be avoided. On Kingston Road new services were installed first and each property was transferred only after the new mains were tested, so every home stayed connected."
         },
         {
           "_key": "d5ef60efa30f",
@@ -144,5 +144,6 @@
       "text": "Send the drawings or tender package. Our estimating team will respond within one business day.",
       "_key": "c94b0e7baa3a"
     }
-  ]
+  ],
+  "_updatedAt": "2026-12-04T12:00:00Z"
 }

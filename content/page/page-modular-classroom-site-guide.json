@@ -123,7 +123,7 @@
         {
           "_key": "c39a33467805",
           "q": "Do you work for school districts directly or through a construction manager?",
-          "a": "Both. Our Ladner, Brighouse and Richmond portable jobs were delivered with Unitech Construction Management as construction manager."
+          "a": "Usually with a construction manager. Our Ladner, Brighouse and Richmond portable jobs were delivered with Unitech Construction Management as construction manager."
         },
         {
           "_key": "7493e6fd6c3e",
@@ -139,5 +139,6 @@
       "text": "Send the drawings or tender package. Our estimating team will respond within one business day.",
       "_key": "0106ae378dc4"
     }
-  ]
+  ],
+  "_updatedAt": "2026-12-04T12:00:00Z"
 }
