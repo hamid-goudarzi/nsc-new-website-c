@@ -123,6 +123,11 @@
           "_key": "616ee10b8c6b",
           "q": "Do you carry COR?",
           "a": "Yes. Our safety program is COR certified by the BC Construction Safety Alliance. See [Safety](safety.html)."
+        },
+        {
+          "_key": "9e2f5a7b1c06",
+          "q": "Are you on BC Hydro's registered civil contractor list?",
+          "a": "Yes. Neil Smith Construction Ltd. is on [BC Hydro's registered civil contractor list](https://www.bchydro.com/work-with-us/suppliers/civil-contractor-list.html), under Lower Mainland & Fraser Valley."
         }
       ]
     },
@@ -132,5 +137,6 @@
       "title": "Need a civil subcontractor?",
       "text": "Send drawings, a tender package or a prequalification request. Our estimating team will respond within one business day."
     }
-  ]
+  ],
+  "_updatedAt": "2026-12-14T12:00:00Z"
 }

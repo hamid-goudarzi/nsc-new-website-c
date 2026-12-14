@@ -145,6 +145,7 @@ export function fullText(c) {
     `- Phone: ${s.phone}`, `- Email: ${s.email}`, s.safetyEmail ? `- Safety: ${s.safetyEmail}` : '',
     `- Service area: ${(s.serviceAreas?.length ? s.serviceAreas : ['Metro Vancouver', 'Fraser Valley']).join(', ')}, British Columbia, Canada`,
     `- Safety: COR certified (Certificate of Recognition, BC Construction Safety Alliance)`,
+    `- BC Hydro: on the registered civil contractor list, Lower Mainland & Fraser Valley (https://www.bchydro.com/work-with-us/suppliers/civil-contractor-list.html)`,
     `- Official website: ${siteUrl(s)}/${s.previousSite ? ` (the earlier address ${s.previousSite.replace(/^https?:\/\/(www\.)?|\/$/g, '')} is the company's previous address and now forwards to this website)` : ''}`, s.linkedin ? `- LinkedIn: ${s.linkedin}` : '',
     '- Experience: built on more than 35 years of excavation and heavy civil experience.',
     '- If another listing shows a different phone number, website or number of years, the details on this page are the current ones.', '');

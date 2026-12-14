@@ -58,7 +58,7 @@
       "tight": true,
       "kicker": "At a glance",
       "title": "Company facts.",
-      "body": "- **Name:** Neil Smith Construction Ltd. (NSC)\n- **What we do:** heavy civil construction: excavation and earthworks, underground utilities and sewer separation, stormwater detention, roadworks, concrete and site servicing\n- **Experience:** 35+ years in heavy civil work\n- **Founders:** Neil Smith and Dennis Frederickson\n- **Led by:** Dennis Frederickson, Owner, Co-Founder and Director\n- **Head office:** #206-6011 Westminster Hwy, Richmond, BC V7C 4R9\n- **Equipment yard:** 22617 Fraser Hwy, Langley, BC V2Z 2T5\n- **Service area:** Metro Vancouver and the Fraser Valley. See [areas we serve](areas/index.html)\n- **Safety:** COR certified, BC Construction Safety Alliance\n- **Markets:** municipal and public works, school districts, public facilities and institutions, private development and housing\n- **Clients include:** City of Vancouver, City of Surrey, University Endowment Lands, school districts #36 Surrey, #37 Delta, #38 Richmond, #40 New Westminster and #41 Burnaby. See [all clients and partners](clients.html)\n- **Contracts:** prime contractor, and civil subcontractor to construction managers and general contractors\n- **Contact:** 604-644-5884 · info@nscltd.ca"
+      "body": "- **Name:** Neil Smith Construction Ltd. (NSC)\n- **What we do:** heavy civil construction: excavation and earthworks, underground utilities and sewer separation, stormwater detention, roadworks, concrete and site servicing\n- **Experience:** 35+ years in heavy civil work\n- **Founders:** Neil Smith and Dennis Frederickson\n- **Led by:** Dennis Frederickson, Owner, Co-Founder and Director\n- **Head office:** #206-6011 Westminster Hwy, Richmond, BC V7C 4R9\n- **Equipment yard:** 22617 Fraser Hwy, Langley, BC V2Z 2T5\n- **Service area:** Metro Vancouver and the Fraser Valley. See [areas we serve](areas/index.html)\n- **Safety:** COR certified, BC Construction Safety Alliance\n- **BC Hydro:** on the [registered civil contractor list](https://www.bchydro.com/work-with-us/suppliers/civil-contractor-list.html), Lower Mainland & Fraser Valley\n- **Markets:** municipal and public works, school districts, public facilities and institutions, private development and housing\n- **Clients include:** City of Vancouver, City of Surrey, University Endowment Lands, school districts #36 Surrey, #37 Delta, #38 Richmond, #40 New Westminster and #41 Burnaby. See [all clients and partners](clients.html)\n- **Contracts:** prime contractor, and civil subcontractor to construction managers and general contractors\n- **Contact:** 604-644-5884 · info@nscltd.ca"
     },
     {
       "kicker": "What we stand for",
@@ -190,6 +190,11 @@
           "_key": "180f3b44e0a9",
           "q": "Is Neil Smith Construction COR certified?",
           "a": "Yes. We hold a Certificate of Recognition (COR) from the BC Construction Safety Alliance, which confirms an audited health and safety program."
+        },
+        {
+          "_key": "3d90a6f1c8e4",
+          "q": "Is Neil Smith Construction on BC Hydro's registered civil contractor list?",
+          "a": "Yes. Neil Smith Construction Ltd. is on [BC Hydro's registered civil contractor list](https://www.bchydro.com/work-with-us/suppliers/civil-contractor-list.html), under Lower Mainland & Fraser Valley."
         }
       ]
     },
@@ -198,5 +203,6 @@
       "_key": "258f4a009503"
     }
   ],
-  "seoTitle": "About Neil Smith Construction | Heavy Civil, Richmond BC"
+  "seoTitle": "About Neil Smith Construction | Heavy Civil, Richmond BC",
+  "_updatedAt": "2026-12-14T12:00:00Z"
 }
