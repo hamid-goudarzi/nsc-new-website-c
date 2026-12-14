@@ -38,13 +38,13 @@ const ogImg = h.featureImage ? new URL(imgUrl(h.featureImage), canonical + '/').
 <link rel="icon" href="nsc-logo.jpg">
 <link rel="preload" as="image" href="media/film-poster-1280.webp?v=20261104" imagesrcset="media/film-poster-640.webp?v=20261104 640w, media/film-poster-1280.webp?v=20261104 1280w, media/film-poster.webp?v=20261104 2560w" imagesizes="100vw">
 <link rel="canonical" href={canonical + '/'}>
-<meta property="og:title" content={s.companyName}>
+<meta property="og:title" content={pageTitle}>
 <meta property="og:description" content={s.description}>
 {ogImg && <meta property="og:image" content={ogImg}>}
 <meta property="og:type" content="website">
 <meta property="og:url" content={canonical + '/'}>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content={s.companyName}>
+<meta name="twitter:title" content={pageTitle}>
 <meta name="twitter:description" content={s.description}>
 {ogImg && <meta name="twitter:image" content={ogImg}>}
 <meta name="description" content={metaDesc(s.description)}>

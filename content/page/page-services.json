@@ -71,7 +71,7 @@
       },
       "kicker": "03 · Stormwater",
       "title": "Stormwater detention and flow control",
-      "body": "Underground detention tanks and the flow control manholes that meter stormwater back into the city system, built as part of school and site servicing projects.\n\n- Detention tank excavation, liner and modular chamber installation\n- Flow control manholes\n- Storm detention pipe and onsite storm systems\n\nRecent work: [Guildford Park Secondary](projects/guildford-park-secondary.html), [Brighouse Elementary](projects/brighouse-elementary.html) and [Parkcrest Elementary](projects/parkcrest-elementary.html).",
+      "body": "Underground detention tanks and the flow control manholes that meter stormwater back into the city system, built as part of school and site servicing projects.\n\n- Detention tank excavation, liner and modular chamber installation\n- Flow control manholes\n- Storm detention pipe and onsite storm systems\n\nRecent work: [Guildford Park Secondary](projects/guildford-park-secondary.html), [Brighouse Elementary](projects/brighouse-elementary.html) and [Parkcrest Elementary](projects/parkcrest-elementary.html).\n\nGuide: [How a stormwater detention tank is installed](stormwater-detention-guide.html).",
       "buttonLabel": "See the detention tank",
       "buttonLink": "projects/guildford-park-secondary.html",
       "reverse": false,
@@ -87,7 +87,7 @@
       },
       "kicker": "04 · Site preparation",
       "title": "Site preparation and servicing",
-      "body": "Getting sites ready to build: demolition of existing site works, erosion and sediment control, grading, and full site servicing for new buildings and modular classrooms.\n\n- Concrete and asphalt demolition and disposal, and removal of existing site infrastructure\n- Tree removal\n- Erosion and sediment control (ESC), including wheel wash\n- Site grading and building pads\n- Site servicing for additions, modular classrooms and portables\n\nRecent work: [Ladner Elementary](projects/ladner-elementary-modular.html), [Richmond School District portables](projects/richmond-school-portables.html) and [UBC Digital Design Studio](projects/ubc-digital-design-studio.html).",
+      "body": "Getting sites ready to build: demolition of existing site works, erosion and sediment control, grading, and full site servicing for new buildings and modular classrooms.\n\n- Concrete and asphalt demolition and disposal, and removal of existing site infrastructure\n- Tree removal\n- Erosion and sediment control (ESC), including wheel wash\n- Site grading and building pads\n- Site servicing for additions, modular classrooms and portables\n\nRecent work: [Ladner Elementary](projects/ladner-elementary-modular.html), [Richmond School District portables](projects/richmond-school-portables.html) and [UBC Digital Design Studio](projects/ubc-digital-design-studio.html).\n\nGuide: [Site work for modular classrooms: what it takes](modular-classroom-site-guide.html).",
       "buttonLabel": "School site works",
       "buttonLink": "school-site-works.html",
       "reverse": true,
@@ -349,5 +349,5 @@
       "_key": "06ce7d44db01"
     }
   ],
-  "_updatedAt": "2026-12-01T12:00:00Z"
+  "_updatedAt": "2026-12-14T12:00:00Z"
 }

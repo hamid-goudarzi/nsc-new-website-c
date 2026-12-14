@@ -140,7 +140,7 @@
         {
           "_key": "86bc72c8a54b",
           "q": "What do you deliver on a school addition?",
-          "a": "Typically excavation, storm and sanitary sewer upgrades, fire and domestic water, BC Hydro and electrical upgrades, detention tanks, curb, sidewalks, parking areas and paving. See [Guildford Park Secondary](projects/guildford-park-secondary.html) for a full scope."
+          "a": "Typically excavation, storm and sanitary sewer upgrades, fire and domestic water, BC Hydro and electrical upgrades, detention tanks, curb, sidewalks, parking areas and paving. See [Guildford Park Secondary](projects/guildford-park-secondary.html) for a full scope. Our guides explain [how a stormwater detention tank is installed](stormwater-detention-guide.html) and [the site work for modular classrooms](modular-classroom-site-guide.html)."
         }
       ]
     },
@@ -150,5 +150,6 @@
       "title": "Planning school site work?",
       "text": "Send drawings, a tender package or a prequalification request. Our estimating team will respond within one business day."
     }
-  ]
+  ],
+  "_updatedAt": "2026-12-14T12:00:00Z"
 }

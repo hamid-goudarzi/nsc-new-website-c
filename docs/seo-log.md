@@ -363,6 +363,7 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 - Sitemap: pages and projects changed since Nov 27 now carry their own date (`_updatedAt` in the JSON). Admin saves don't write this field, so update it when editing content by hand.
 - Google: 56 indexed in the Nov 29 report, 0 "crawled, not indexed"; the three Nov 30 guides are also indexed (checked one by one). Last 28 days 32 clicks, 1.16K appearances, avg position 26 (Nov 24: 22, 731, 28.2). Bing: 37 indexed (was 33).
 - Google profile photos ARE public (the photo manager shows only the logo). `brighouse-chamber` and `tomsett-pipe-crew`, on the Dec 1 safety-removal list, are among them: waiting for Hamid's OK to remove. Bing Maps shows postal code V7C 4V4; should be V7C 4R9.
+- Update, Dec 4 (Google profile): with Hamid's OK, `brighouse-chamber` and `tomsett-pipe-crew` were removed. The branded excavator fleet picture was uploaded as the cover photo; Google showed it as pending, and Search still showed the manhole picture. The photo manager lists all photos (with delete buttons) right after an upload, but only the logo on a fresh load.
 - Checks: build check (60 pages); six changed pages at 1440/390: no sideways scroll, axe 0 violations.
 
 ## Dec 4, 2026 — one header for every page (published Dec 4 after Hamid's review)
@@ -374,3 +375,15 @@ Weekly improvement runs append here: what changed, why, and what to do next. New
 
 ## Dec 4, 2026 — company history date corrected (Hamid)
 - Neil Smith passed away in 2025, and Dennis Frederickson has led the company since 2021 (the site said 2022 for both). Corrected on About (story, timeline, FAQ), the home page (story, timeline) and Dennis's bio.
+
+## Dec 7, 2026 — Google profile cover check (scheduled task)
+- Maps and Search both still lead with the "Setting manholes" picture; the cover slot still showed "Add a cover photo".
+- Uploaded the no-text fleet picture (`.claude/gbp-photos/cover-fleet-no-text.jpg`) once as the cover. Straight after, and again on a fresh load, the cover slot still showed "Add a cover photo", and the new picture was not in the list, so the upload may not have taken.
+- The gallery held FOUR copies of the branded fleet picture (two "2 days ago", two "1 week ago"; each checked in the viewer). Deleted both "2 days ago" copies. Kept the first "1 week ago" copy. The last "1 week ago" copy (end of the list) is still there: that delete was blocked by a permission check during the automated run.
+
+## Dec 14, 2026 — site audit and two small fixes (by hand, Hamid's request)
+- Audit of all 59 indexable pages: titles, descriptions, one H1, alt attributes, canonicals, JSON-LD, sitemap, redirects and 404 all pass. Semrush had no API units, so no volumes or backlink counts.
+- Fixed: home page share title (og:title, twitter:title) now matches the page title instead of only the company name. The stormwater detention guide and the modular classroom guide had links from only 2 pages each; added links from Services (two sections) and the School Site Works FAQ.
+- Found, not changed: short pages (Fill Soil 192 words; city pages Chilliwack, Coquitlam, Delta, Burnaby; projects Chilliwack Mall, North Surrey, Agnes, Manitoba Yard, Fire Hall 12). BBB category pages and the BC Hydro civil contractor list lead most searches for sewer, utility and excavation contractors: check the BBB profile is live in the right categories and follow up with BC Hydro.
+- Ideas: prequalification page (waiting on bonding, insurance, WorkSafeBC facts); guides for watermain installation and seismic upgrade site works; JPG share image.
+- Checks: build check passed (60 pages). No screenshots taken (two text links and head tags only).
